@@ -183,6 +183,42 @@ figure figcaption { margin-top: 12px; color: var(--muted); font-size: 0.86rem; }
 .footer-grid a:hover { text-decoration: underline; }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 56px; color: var(--muted); font-size: 0.82rem; }
 
+/* Class project bar (argd4190/ pages only) */
+.cs-nav { display: flex; flex-wrap: nowrap; gap: 22px; white-space: nowrap; }
+.cs-nav a { opacity: 0.78; }
+.cs-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Footer legal row */
+.legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.legal-links a { color: inherit; text-decoration: none; }
+.legal-links a:hover { color: var(--ink); text-decoration: underline; }
+.footer-meta a { color: inherit; }
+
+/* Cookie notice: small, non-blocking, shown once */
+.cookie-note { position: fixed; left: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 16px;
+  max-width: 420px; padding: 14px 16px 14px 18px; border-radius: var(--radius); background: var(--ink); color: var(--paper);
+  font-size: 0.84rem; line-height: 1.45; box-shadow: 0 18px 40px rgba(27, 26, 21, 0.25); }
+.cookie-note a { color: inherit; }
+.cookie-note button { flex: none; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 600 0.8rem/1 var(--sans); cursor: pointer; }
+.cookie-note button:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+
+/* Where the series began (landing) */
+.origin { padding-block: clamp(40px, 6vw, 72px) 0; text-align: center; color: var(--muted); }
+.origin p { max-width: 62ch; margin-inline: auto; }
+
+/* Legal pages */
+.legal { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding-bottom: var(--section); }
+.legal-toc { position: sticky; top: 96px; align-self: start; font-size: 0.9rem; }
+.legal-toc ol, .legal-toc ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.legal-toc li + li { margin-top: 6px; }
+.legal-toc a { text-decoration: none; color: var(--muted); }
+.legal-toc a:hover, .legal-toc a[aria-current="page"] { color: var(--ink); }
+.legal-body { max-width: 68ch; }
+.legal-body section + section { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+.legal-body h2 { margin-bottom: 14px; font: 400 clamp(1.6rem, 2.4vw, 2rem)/1.1 var(--serif); }
+.legal-body section { scroll-margin-top: 96px; }
+
 /* 5. Landing page ---------------------------------------------------------- */
 
 .hero { padding-block: clamp(20px, 3vw, 40px) clamp(64px, 8vw, 120px); }
@@ -462,7 +498,11 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     .lab-cities { grid-template-columns: repeat(2, 1fr); }
     .loupe-hint, .print-no { display: none; }
     .stage-actions { justify-content: center; }
-    .course-strip a { display: none; }
+    .course-strip .wrap { flex-direction: column; align-items: flex-start; }
+    .cs-nav { gap: 18px; overflow-x: auto; max-width: 100%; }
+    .legal { grid-template-columns: 1fr; }
+    .legal-toc { position: static; }
+    .cookie-note { left: 12px; right: 12px; bottom: 12px; max-width: none; }
     .site-nav { flex-wrap: wrap; min-height: 64px; }
     .nav-links { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 14px; padding-bottom: 20px; font-size: 1.1rem; }
     .site-nav.is-open .nav-links { display: flex; padding-top: 8px; border-top: 1px solid var(--line); }

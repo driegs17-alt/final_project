@@ -2,9 +2,9 @@
 
     python3 tools/make-pdfs.py
 
-poster/print-files/*.png  →  poster/print-files/*.jpg   (sRGB, 300 dpi, quality 95)
-                          →  poster/FACADES_0N_City_11x17.pdf          (trim size, every city)
-                          →  poster/FACADES_01_Charleston_13x19-sheet_cropmarks.pdf
+argd4190/poster/print-files/*.png  →  argd4190/poster/print-files/*.jpg   (sRGB, 300 dpi, quality 95)
+                          →  argd4190/poster/FACADES_0N_City_11x17.pdf          (trim size, every city)
+                          →  argd4190/poster/FACADES_01_Charleston_13x19-sheet_cropmarks.pdf
                              (13 × 19 in sheet, 0.125 in bleed, crop marks: for the Epson)
 Needs Pillow and reportlab (pip install pillow reportlab).
 """
@@ -16,8 +16,8 @@ from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = os.path.join(ROOT, "poster", "print-files")
-OUT = os.path.join(ROOT, "poster")
+FILES = os.path.join(ROOT, "argd4190", "poster", "print-files")
+OUT = os.path.join(ROOT, "argd4190", "poster")
 PAPER = (244, 240, 229)          # the poster's paper colour, #F4F0E5
 BLEED = 0.125                    # in
 HERO = "FACADES_01_Charleston"

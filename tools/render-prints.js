@@ -1,10 +1,10 @@
 // Renders the six 300 dpi print files straight from sketch/sketch.js.
-//   node tools/render-prints.js            → poster/print-files/*.png (3300 × 5100 px)
+//   node tools/render-prints.js            → argd4190/poster/print-files/*.png (3300 × 5100 px)
 // Needs Node and Playwright (npm i -D playwright). Then run tools/make-pdfs.py.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
-const out = path.join(root, 'poster', 'print-files');
+const out = path.join(root, 'argd4190', 'poster', 'print-files');
 const CITIES = ['charleston', 'amsterdam', 'lisbon', 'paris', 'havana', 'jaipur'];
 (async () => {
   fs.mkdirSync(out, { recursive: true });

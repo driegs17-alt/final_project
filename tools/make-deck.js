@@ -1,14 +1,14 @@
-// Prints presentation/deck.html to FACADES_presentation.pdf and saves a JPG of
-// every slide in presentation/slides/.  Serve the repo first, then:
+// Prints argd4190/presentation/deck.html to FACADES_presentation.pdf and saves a JPG of
+// every slide in argd4190/presentation/slides/.  Serve the repo first, then:
 //   python3 -m http.server 8811      (from the folder that holds final_project/)
 //   node final_project/tools/make-deck.js
 // Needs Node and Playwright.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
-const URL = process.env.DECK_URL || 'http://127.0.0.1:8811/final_project/presentation/deck.html';
+const URL = process.env.DECK_URL || 'http://127.0.0.1:8811/final_project/argd4190/presentation/deck.html';
 (async () => {
-  const outDir = path.join(root, 'presentation', 'slides');
+  const outDir = path.join(root, 'argd4190', 'presentation', 'slides');
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
@@ -24,7 +24,7 @@ const URL = process.env.DECK_URL || 'http://127.0.0.1:8811/final_project/present
     console.log('✓ slide', i + 1);
   }
   await page.emulateMedia({ media: 'print' });
-  await page.pdf({ path: path.join(root, 'presentation', 'FACADES_presentation.pdf'), width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
-  console.log('✓ presentation/FACADES_presentation.pdf');
+  await page.pdf({ path: path.join(root, 'argd4190', 'presentation', 'FACADES_presentation.pdf'), width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true });
+  console.log('✓ argd4190/presentation/FACADES_presentation.pdf');
   await browser.close();
 })();

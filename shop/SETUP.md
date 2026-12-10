@@ -8,6 +8,14 @@ shipped without you touching a tube.
 Everything with money, tax or legal weight is yours to do. Budget about 2–3
 hours, plus a few days for a sample print to arrive.
 
+**Before the first real order, review the legal pages.** `legal/privacy.html`,
+`legal/terms.html`, `legal/cookies.html` and the shipping & returns text in
+`shop/info.html` are plain-language templates (edit them in `tools/build.py`,
+then rebuild). Check that the returns promise, the cancellation window and the
+named partners (Shopify, your print partner) match what you actually set up,
+and ideally have someone qualified look them over. Also add the same policies in
+Shopify under Settings → Policies so they show at checkout.
+
 **How it fits together**
 
 ```
@@ -77,7 +85,7 @@ Settings → **Payments** → activate **Shopify Payments**.
    create your account there. Add a card for production costs (you pay them
    per order, after the customer has paid you).
 2. Create one product per city: the 11 × 17 poster, using the matching file in
-   `poster/print-files/` (300 dpi, 3300 × 5100 px, sRGB).
+   `argd4190/poster/print-files/` (300 dpi, 3300 × 5100 px, sRGB).
 3. Product title: `FAÇADES No. 01 — Charleston` (and so on). Price: $38.
    Use the product images from `assets/img/posters/` on the site.
 4. **Shipping rates.** Settings → Shipping and delivery. The simplest honest

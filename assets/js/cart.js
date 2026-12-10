@@ -26,8 +26,21 @@
   var money = new Intl.NumberFormat("en-US", { style: "currency", currency: SHOP.currency || "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   // ---- storage ----------------------------------------------------------
+  // Only keep well-formed lines: a stored cart is never trusted as-is.
+  var SAFE_PATH = /^(shop|assets)\/[\w\-\/.]+$/;
+  function clean(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (l) {
+      return l && typeof l.key === "string" && typeof l.title === "string" && typeof l.variant === "string" &&
+        SAFE_PATH.test(l.url) && SAFE_PATH.test(l.image) && isFinite(l.price) && l.price > 0;
+    }).map(function (l) {
+      return { key: l.key, shopifyId: /^\d*$/.test(String(l.shopifyId || "")) ? String(l.shopifyId || "") : "",
+               title: l.title.slice(0, 80), variant: l.variant.slice(0, 120), price: Number(l.price),
+               qty: Math.min(Math.max(parseInt(l.qty, 10) || 1, 1), 10), image: l.image, url: l.url };
+    }).slice(0, 20);
+  }
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+    try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return []; }
   }
   function save(lines) {
     try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) { /* private mode: cart lasts for this page only */ }
@@ -153,7 +166,9 @@
         var result = json.data && json.data.cartCreate;
         var err = (json.errors && json.errors[0]) || (result && result.userErrors[0]);
         if (err || !result || !result.cart) throw new Error(err ? err.message : "No cart returned");
-        window.location.href = result.cart.checkoutUrl;
+        var url = String(result.cart.checkoutUrl || "");
+        if (!/^https:\/\/[^\/]+\//.test(url)) throw new Error("Unexpected checkout address");
+        window.location.href = url;
       })
       .catch(function (err) {
         console.error("Checkout failed:", err);

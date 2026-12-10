@@ -153,15 +153,29 @@ document.querySelectorAll("[data-compare]").forEach(function (el) {
   }
 })();
 
-// ---- landing page: mark "Deliverables" in the nav while that section is on screen
+// ---- cookie notice: no tracking here, so this only explains what's stored. Shown once.
 (function () {
   "use strict";
-  var section = document.getElementById("project");
-  var link = document.querySelector('.nav-links a[href$="#project"]');
-  if (!section || !link || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-40% 0px -50% 0px" }).observe(section);
+  var KEY = "facades-notice";
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+  var box = document.createElement("div");
+  box.className = "cookie-note";
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", "Cookie notice");
+  var text = document.createElement("p");
+  text.appendChild(document.createTextNode("No tracking cookies here. Your cart is saved in this browser only. "));
+  var link = document.createElement("a");
+  link.href = (window.ROOT || "") + "legal/cookies.html";
+  link.textContent = "Cookie policy";
+  text.appendChild(link);
+  var ok = document.createElement("button");
+  ok.type = "button";
+  ok.textContent = "OK";
+  ok.addEventListener("click", function () {
+    try { localStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ }
+    box.remove();
+  });
+  box.appendChild(text);
+  box.appendChild(ok);
+  document.body.appendChild(box);
 })();

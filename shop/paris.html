@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://driegs17-alt.github.io/final_project/assets/img/posters/paris.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F0E5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2A3MfFZUegx2gt6ylC0o281tHNIwpBu9k6ibUiAKznA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://*.myshopify.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1877SXXRbBzao3REuradDOlmtXtpBomCzJODXmfCSOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://*.myshopify.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://driegs17-alt.github.io/final_project/shop/paris.html">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>document.documentElement.classList.add("js"); window.ROOT = "../"; window.SHOP = {"status": "preview", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt"};</script>
+<script>document.documentElement.classList.add("js"); window.ROOT = "../"; window.SHOP = {"status": "preview", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt", "provider": "stripe"};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -52,9 +52,10 @@
       <div><p class="eyebrow">FAÇADES · No. 04 of 06</p><h1>Paris</h1><p class="product-coords">48.8566° N, 2.3522° E</p></div>
       <p class="product-note">Boulevard Haussmann. Lutetian limestone, continuous iron balconies, zinc mansards.</p>
       <form class="product-buy" data-add-to-cart>
-        <p class="product-price">$38 <span class="muted" style="font-size:.9rem;font-weight:400">· 11 × 17 in · Unframed</span></p>
-        <input type="radio" name="variant" id="v-0" value="0" checked hidden data-key="paris-0" data-shopify-id="" data-title="Paris" data-variant="FAÇADES No. 04 · 11 × 17 in · Unframed" data-price="38" data-image="assets/img/posters/paris-thumb.jpg" data-url="shop/paris.html">
+        <p class="product-price"><span data-price-out>$38</span> <span class="muted" style="font-size:.9rem;font-weight:400" data-variant-out>· 11 × 17 in · Archival matte print</span></p>
+        <fieldset class="variant-picker"><legend>Choose a format</legend><label class="variant-opt"><input type="radio" name="variant" id="v-0" value="0" checked data-key="paris-0" data-shopify-id="" data-stripe="" data-title="Paris" data-variant="FAÇADES No. 04 · 11 × 17 in · Archival matte print" data-price="38" data-label="11 × 17 in · Archival matte print" data-image="assets/img/posters/paris-thumb.jpg" data-url="shop/paris.html"><span class="variant-name">Print</span><span class="variant-desc">11 × 17 in · Archival matte print</span><span class="variant-price">$38</span></label><label class="variant-opt"><input type="radio" name="variant" id="v-1" value="1" data-key="paris-1" data-shopify-id="" data-stripe="" data-title="Paris" data-variant="FAÇADES No. 04 · 13 × 19 in · Fine-art sheet, hand-trimmed" data-price="56" data-label="13 × 19 in · Fine-art sheet, hand-trimmed" data-image="assets/img/posters/paris-thumb.jpg" data-url="shop/paris.html"><span class="variant-name">Large</span><span class="variant-desc">13 × 19 in · Fine-art sheet, hand-trimmed</span><span class="variant-price">$56</span></label><label class="variant-opt"><input type="radio" name="variant" id="v-2" value="2" data-key="paris-2" data-shopify-id="" data-stripe="" data-title="Paris" data-variant="FAÇADES No. 04 · 11 × 17 in · Framed, black wood" data-price="110" data-label="11 × 17 in · Framed, black wood" data-image="assets/img/posters/paris-thumb.jpg" data-url="shop/paris.html"><span class="variant-name">Framed</span><span class="variant-desc">11 × 17 in · Framed, black wood</span><span class="variant-price">$110</span></label></fieldset>
         <button class="button button--full" type="submit" style="margin-top:16px">Add to cart</button>
+        <p class="ship-note muted">Printed to order on archival paper · ships flat or rolled in 2–5 business days · free US shipping over $100</p>
         <p class="added-msg" data-added role="status" aria-live="polite"></p>
       </form>
       <dl class="product-specs">
@@ -73,33 +74,33 @@
     <div class="print-grid"><a class="print-card reveal" href="../shop/charleston.html" style="--sky: #F1E6D2;">
   <div class="print-card-media"><span class="print-no">No. 01</span>
     <img src="../assets/img/posters/charleston-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. 01, Charleston poster"></div>
-  <div class="print-card-text"><h3>Charleston</h3><span class="price">$38</span>
+  <div class="print-card-text"><h3>Charleston</h3><span class="price">From $38</span>
     <p>No. 01 · 32.7765° N, 79.9311° W</p><span class="dots" aria-hidden="true"><i style="--c: #E9AFA3;"></i><i style="--c: #F2D58E;"></i><i style="--c: #A9C7D8;"></i><i style="--c: #B9CDB0;"></i><i style="--c: #22352D;"></i></span></div>
 </a><a class="print-card reveal" href="../shop/amsterdam.html" style="--sky: #DCDDD6;">
   <div class="print-card-media"><span class="print-no">No. 02</span>
     <img src="../assets/img/posters/amsterdam-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. 02, Amsterdam poster"></div>
-  <div class="print-card-text"><h3>Amsterdam</h3><span class="price">$38</span>
+  <div class="print-card-text"><h3>Amsterdam</h3><span class="price">From $38</span>
     <p>No. 02 · 52.3676° N, 4.9041° E</p><span class="dots" aria-hidden="true"><i style="--c: #3E5A4E;"></i><i style="--c: #6B3F2E;"></i><i style="--c: #24211F;"></i><i style="--c: #9AA19B;"></i><i style="--c: #F2EEE4;"></i></span></div>
 </a><a class="print-card reveal" href="../shop/lisbon.html" style="--sky: #F4E2C2;">
   <div class="print-card-media"><span class="print-no">No. 03</span>
     <img src="../assets/img/posters/lisbon-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. 03, Lisbon poster"></div>
-  <div class="print-card-text"><h3>Lisbon</h3><span class="price">$38</span>
+  <div class="print-card-text"><h3>Lisbon</h3><span class="price">From $38</span>
     <p>No. 03 · 38.7223° N, 9.1393° W</p><span class="dots" aria-hidden="true"><i style="--c: #2D5AA5;"></i><i style="--c: #F2EEE5;"></i><i style="--c: #E2A93B;"></i><i style="--c: #C25E3A;"></i><i style="--c: #7DB0B2;"></i></span></div>
 </a><a class="print-card reveal" href="../shop/havana.html" style="--sky: #BFE1E3;">
   <div class="print-card-media"><span class="print-no">No. 05</span>
     <img src="../assets/img/posters/havana-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. 05, Havana poster"></div>
-  <div class="print-card-text"><h3>Havana</h3><span class="price">$38</span>
+  <div class="print-card-text"><h3>Havana</h3><span class="price">From $38</span>
     <p>No. 05 · 23.1136° N, 82.3666° W</p><span class="dots" aria-hidden="true"><i style="--c: #3FA7A0;"></i><i style="--c: #EC8467;"></i><i style="--c: #EFC04C;"></i><i style="--c: #E58FA2;"></i><i style="--c: #F4EDE0;"></i></span></div>
 </a><a class="print-card reveal" href="../shop/jaipur.html" style="--sky: #F4DCC0;">
   <div class="print-card-media"><span class="print-no">No. 06</span>
     <img src="../assets/img/posters/jaipur-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. 06, Jaipur poster"></div>
-  <div class="print-card-text"><h3>Jaipur</h3><span class="price">$38</span>
+  <div class="print-card-text"><h3>Jaipur</h3><span class="price">From $38</span>
     <p>No. 06 · 26.9124° N, 75.7873° E</p><span class="dots" aria-hidden="true"><i style="--c: #D9826C;"></i><i style="--c: #F7EFE4;"></i><i style="--c: #F2A33A;"></i><i style="--c: #E7B27F;"></i><i style="--c: #B95A4C;"></i></span></div>
 </a></div>
   </section>
 </div>
 <div class="buy-bar" data-buy-bar><span><strong>Paris</strong> · $38</span><button class="button" type="button" data-buy-bar-add>Add to cart</button></div>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "FAÇADES No. 04 — Paris", "image": "https://driegs17-alt.github.io/final_project/assets/img/posters/paris.jpg", "description": "FAÇADES No. 04, Paris. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": "38", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "FAÇADES No. 04 — Paris", "image": "https://driegs17-alt.github.io/final_project/assets/img/posters/paris.jpg", "description": "FAÇADES No. 04, Paris. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": "38", "highPrice": "110", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}}</script>
 
 </main>
 <footer class="site-footer">

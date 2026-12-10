@@ -1,3 +1,18 @@
+# Fastest launch: Stripe Payment Links (no monthly fee)
+
+The shop now supports two checkouts. Stripe is the quickest way to start selling: no monthly plan, about 2.9% + 30¢ per sale.
+
+1. Create a Stripe account at stripe.com (individual / sole proprietor) and add your bank account.
+2. Order one sample of each format from your print partner (Prodigi offers 11 × 17, 13 × 19 fine-art and framed). Check your margin: Print $38, Large $56, Framed $110.
+3. In Stripe → Payment Links, create one link per print and format (18 total). For each: turn on **collect shipping address**, **adjustable quantity**, and **automatic tax** if you want it. Under After payment, set the redirect to `https://driegs17-alt.github.io/final_project/shop/index.html?order=complete` (this empties the cart).
+4. Paste each link into the matching variant's `stripe_link` in `data/site.json`.
+5. Set `"status": "live"` (keep `"provider": "stripe"`), add your `contact_email`, then run `python3 tools/build.py` and push.
+6. When an order comes in, Stripe emails you; place the order with your print partner using the customer's shipping address. (Shopify, below, automates this step once volume justifies $29/mo; switch with `"provider": "shopify"`.)
+
+One cart item goes straight to Stripe. With several items, the cart shows a pay link for each.
+
+---
+
 # FAÇADES shop setup: from preview to real sales
 
 The FAÇADES site already has a working cart. Right now it runs in **preview** mode:

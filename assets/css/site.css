@@ -525,3 +525,17 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     .buy-bar { display: flex; }
     .product-stage { padding: 32px 36px 56px; }
 }
+
+/* Format picker */
+.variant-picker { border: 0; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.variant-picker legend { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.variant-opt { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.variant-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.variant-opt:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.variant-opt:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.variant-name { font-weight: 600; }
+.variant-desc { grid-column: 1; color: var(--muted); font-size: 0.85rem; }
+.variant-price { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ship-note { font-size: 0.8rem; margin-top: 10px; }
+.cart-paylist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.cart-paylist a { display: block; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; text-decoration: none; }

@@ -84,7 +84,8 @@ def page(r, *, title, body, nav="", desc=SITE_DESC, image="assets/img/posters/ch
                 'Cart <span class="cart-count" data-cart-count>0</span></button></li>') if SHOP["status"] != "closed" else ""
     shop_js = {"status": SHOP["status"], "domain": SHOP["shopify_domain"], "token": SHOP["storefront_token"],
                "apiVersion": SHOP["api_version"], "currency": SHOP["currency"], "email": SHOP["contact_email"],
-               "instagram": SHOP["instagram"]}
+               "instagram": SHOP["instagram"],
+               "provider": SHOP.get("provider", "shopify")}
     config = (f'document.documentElement.classList.add("js"); window.ROOT = "{r}"; '
               f'window.SHOP = {json.dumps(shop_js)};')
     course_links = "".join(
@@ -183,7 +184,7 @@ def cart_drawer(r):
 
 
 def print_card(p, r):
-    price_txt = "Soon" if SHOP["status"] == "closed" else f"${price(p)}"
+    price_txt = "Soon" if SHOP["status"] == "closed" else f"From ${price(p)}"
     return f"""<a class="print-card reveal" href="{r}shop/{p['city']}.html" style="--sky: {p['sky']};">
   <div class="print-card-media"><span class="print-no">No. {p['number']}</span>
     <img src="{r}assets/img/posters/{p['city']}-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. {p['number']}, {p['name']} poster"></div>
@@ -329,7 +330,7 @@ def landing():
     <div>
       <p class="eyebrow">The shop</p>
       <h2 class="display" id="band-title">Take a street home.</h2>
-      <p>Every poster in the series is available as an archival matte print, 11 × 17 in, printed to order. ${price(char)} each.</p>
+      <p>Every poster in the series is available as an archival matte print, 11 × 17 in, printed to order. From ${price(char)}, or framed and ready to hang.</p>
       <ul class="band-perks"><li>Archival matte paper</li><li>Fits a standard frame</li><li>Printed to order</li></ul>
       <div class="button-row" style="margin-top:28px"><a class="button" href="shop/index.html">Shop the prints</a><a class="button button--ghost" href="shop/info.html">Shipping &amp; returns</a></div>
     </div>
@@ -685,15 +686,18 @@ def product(p, i):
         buy = '<p class="product-price">Coming soon</p>'
     else:
         radios = "".join(
-            f'<input type="radio" name="variant" id="v-{k}" value="{k}"{" checked" if k == 0 else ""} hidden '
-            f'data-key="{p["city"]}-{k}" data-shopify-id="{E(v["shopify_variant_id"])}" data-title="{p["name"]}" '
-            f'data-variant="FAÇADES No. {p["number"]} · {E(v["title"])}" data-price="{v["price"]}" '
+            f'<label class="variant-opt"><input type="radio" name="variant" id="v-{k}" value="{k}"{" checked" if k == 0 else ""} '
+            f'data-key="{p["city"]}-{k}" data-shopify-id="{E(v["shopify_variant_id"])}" data-stripe="{E(v.get("stripe_link", ""))}" data-title="{p["name"]}" '
+            f'data-variant="FAÇADES No. {p["number"]} · {E(v["title"])}" data-price="{v["price"]}" data-label="{E(v["title"])}" '
             f'data-image="assets/img/posters/{p["city"]}-thumb.jpg" data-url="shop/{p["city"]}.html">'
+            f'<span class="variant-name">{E(v.get("short", v["title"]))}</span><span class="variant-desc">{E(v["title"])}</span>'
+            f'<span class="variant-price">${v["price"]}</span></label>'
             for k, v in enumerate(p["variants"]))
         buy = f"""<form class="product-buy" data-add-to-cart>
-        <p class="product-price">${v0['price']} <span class="muted" style="font-size:.9rem;font-weight:400">· {E(v0['title'])}</span></p>
-        {radios}
+        <p class="product-price"><span data-price-out>${v0['price']}</span> <span class="muted" style="font-size:.9rem;font-weight:400" data-variant-out>· {E(v0['title'])}</span></p>
+        <fieldset class="variant-picker"><legend>Choose a format</legend>{radios}</fieldset>
         <button class="button button--full" type="submit" style="margin-top:16px">Add to cart</button>
+        <p class="ship-note muted">Printed to order on archival paper · ships flat or rolled in 2–5 business days · free US shipping over $100</p>
         <p class="added-msg" data-added role="status" aria-live="polite"></p>
       </form>"""
     body = f"""
@@ -734,7 +738,7 @@ def product(p, i):
   </section>
 </div>
 {'' if SHOP['status'] == 'closed' else f'<div class="buy-bar" data-buy-bar><span><strong>{p["name"]}</strong> · ${v0["price"]}</span><button class="button" type="button" data-buy-bar-add>Add to cart</button></div>'}
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "highPrice": str(max(v['price'] for v in p['variants'])), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
 """
     write(f"shop/{p['city']}.html", page(r, title=f"No. {p['number']} {p['name']} print", body=body, nav="shop", sketch=True, path=f"shop/{p['city']}.html",
                                         image=f"assets/img/posters/{p['city']}.jpg",

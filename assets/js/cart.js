@@ -34,7 +34,8 @@
       return l && typeof l.key === "string" && typeof l.title === "string" && typeof l.variant === "string" &&
         SAFE_PATH.test(l.url) && SAFE_PATH.test(l.image) && isFinite(l.price) && l.price > 0;
     }).map(function (l) {
-      return { key: l.key, shopifyId: /^\d*$/.test(String(l.shopifyId || "")) ? String(l.shopifyId || "") : "",
+      var st = String(l.stripe || "");
+      return { key: l.key, stripe: /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\/[\w\-\/?=&]+$/.test(st) ? st : "", shopifyId: /^\d*$/.test(String(l.shopifyId || "")) ? String(l.shopifyId || "") : "",
                title: l.title.slice(0, 80), variant: l.variant.slice(0, 120), price: Number(l.price),
                qty: Math.min(Math.max(parseInt(l.qty, 10) || 1, 1), 10), image: l.image, url: l.url };
     }).slice(0, 20);
@@ -125,11 +126,23 @@
       var id = d.key;
       var existing = lines.filter(function (l) { return l.key === id; })[0];
       if (existing) existing.qty = Math.min(20, existing.qty + 1);
-      else lines.push({ key: id, shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: 1 });
+      else lines.push({ key: id, stripe: d.stripe || "", shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: 1 });
       save(lines); render();
       var msg = form.querySelector("[data-added]");
       if (msg) msg.textContent = "Added to your cart.";
       open();
+    });
+  });
+
+  // Live price as the format changes.
+  document.querySelectorAll("form[data-add-to-cart]").forEach(function (form) {
+    form.addEventListener("change", function () {
+      var input = form.querySelector("input[name=variant]:checked"); if (!input) return;
+      var p = form.querySelector("[data-price-out]"), v = form.querySelector("[data-variant-out]");
+      if (p) p.textContent = money.format(+input.dataset.price);
+      if (v) v.textContent = "· " + input.dataset.label;
+      var bar = document.querySelector("[data-buy-bar] span");
+      if (bar) bar.innerHTML = "<strong>" + escapeHtml(input.dataset.title) + "</strong> · " + money.format(+input.dataset.price);
     });
   });
 
@@ -144,6 +157,7 @@
 
   function checkout() {
     if (!lines.length) return;
+    if (SHOP.status === "live" && SHOP.provider === "stripe") return stripeCheckout();
     if (SHOP.status !== "live" || !SHOP.domain || !SHOP.token) {
       setStatus("The shop opens soon. Checkout isn’t switched on yet, so nothing has been charged.");
       return;
@@ -175,6 +189,18 @@
         checkoutBtn.disabled = false;
         setStatus("Checkout didn’t load. Please try again. " + contact(), true);
       });
+  }
+  // Stripe Payment Links: one link per format. One item goes straight to
+  // Stripe; several items get a short list of secure pay links.
+  function stripeCheckout() {
+    var missing = lines.filter(function (l) { return !l.stripe; });
+    if (missing.length) { setStatus("Sorry, " + missing[0].variant + " can’t be bought online yet. " + contact(), true); return; }
+    if (lines.length === 1) { setStatus("Taking you to secure checkout…"); window.location.href = lines[0].stripe; return; }
+    statusEl.classList.remove("is-error");
+    statusEl.innerHTML = "Each format checks out securely with Stripe. Pay for each below (you can change the quantity there):" +
+      '<ul class="cart-paylist">' + lines.map(function (l) {
+        return '<li><a href="' + escapeHtml(l.stripe) + '" target="_blank" rel="noopener">' + escapeHtml(l.variant) + " × " + l.qty + " →</a></li>";
+      }).join("") + "</ul>";
   }
   checkoutBtn.addEventListener("click", checkout);
 

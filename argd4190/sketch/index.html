@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch — FAÇADES</title>
+<meta name="description" content="The FAÇADES p5.js sketch: one system, six cities. Switch city, roll a new street and export a 300 dpi print.">
+<meta name="author" content="Dylan Riegert">
+<meta property="og:title" content="Sketch — FAÇADES">
+<meta property="og:description" content="The FAÇADES p5.js sketch: one system, six cities. Switch city, roll a new street and export a 300 dpi print.">
+<meta property="og:image" content="https://driegs17-alt.github.io/final_project/assets/img/posters/charleston.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GmEzLjYiYfCpvwjNLP1ecWdxLaMpjIOlxrPPM36rXKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://*.myshopify.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://driegs17-alt.github.io/final_project/argd4190/sketch/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/img/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.classList.add("js"); window.ROOT = "../../"; window.SHOP = {"status": "preview", "provider": "stripe", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt"};</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="course-strip"><div class="wrap"><span><strong>ARGD 4190 · Final project</strong><span class="cs-long"> · Generative brand identity in p5.js · Dylan Riegert · Fall 2026</span></span><nav class="cs-nav" aria-label="Class project"><a href="../../argd4190/index.html">Overview</a><a href="../../argd4190/process/index.html">Process</a><a href="../../argd4190/presentation/index.html">Presentation</a><a href="../../argd4190/sketch/index.html" aria-current=page>Sketch</a><a href="../../argd4190/poster/FACADES_01_Charleston_11x17.pdf">Poster PDF</a></nav></div></div>
+<header class="site-header" data-header>
+  <div class="site-nav">
+    <a class="wordmark" href="../../argd4190/index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Stamperia · Dylan Riegert</span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><ul class="nav-links"><li><a href="https://driegs17-alt.github.io/final_project/shop/index.html" rel="noopener">The shop ↗</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap" style="padding-top:clamp(20px,3vw,40px)">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ARGD 4190</a><span aria-hidden="true">/</span><span aria-current="page">Sketch</span></nav>
+  <div class="lab">
+    <div class="lab-stage" data-sky style="--sky:#F1E6D2">
+      <div class="sketch-host" id="facades" data-url data-keys data-click data-animate="load" data-duration="3400" aria-label="The FAÇADES sketch. Click for a new street."></div>
+    </div>
+    <aside class="lab-panel" aria-label="Sketch controls">
+      <div>
+        <p class="eyebrow">p5.js sketch</p>
+        <h1 data-readout-name>Charleston</h1>
+      </div>
+      <dl class="lab-readout">
+        <div><dt>Poster</dt><dd data-readout-no>No. 01 / 06</dd></div>
+        <div><dt>Seed</dt><dd data-readout-seed>1670</dd></div>
+        <div><dt>Location</dt><dd data-readout-coords style="font-size:.8rem">32.7765° N, 79.9311° W</dd></div>
+        <div><dt>View</dt><dd data-readout-view>Full poster</dd></div>
+      </dl>
+      <div class="lab-group"><p>City</p><div class="lab-cities" role="group" aria-label="Choose a city"><button type="button" data-city-button="charleston" aria-pressed="true"><i style="--c:#E9AFA3"></i>Charleston<kbd>1</kbd></button><button type="button" data-city-button="amsterdam" aria-pressed="false"><i style="--c:#3E5A4E"></i>Amsterdam<kbd>2</kbd></button><button type="button" data-city-button="lisbon" aria-pressed="false"><i style="--c:#2D5AA5"></i>Lisbon<kbd>3</kbd></button><button type="button" data-city-button="paris" aria-pressed="false"><i style="--c:#E4D7BF"></i>Paris<kbd>4</kbd></button><button type="button" data-city-button="havana" aria-pressed="false"><i style="--c:#3FA7A0"></i>Havana<kbd>5</kbd></button><button type="button" data-city-button="jaipur" aria-pressed="false"><i style="--c:#D9826C"></i>Jaipur<kbd>6</kbd></button></div></div>
+      <div class="lab-group"><p>Street</p>
+        <div class="button-row"><button class="button button--small" type="button" data-new-street>New street ↻</button><button class="button button--small button--ghost" type="button" data-own-seed>The poster’s seed</button><button class="button button--small button--ghost" type="button" data-build>Build again</button></div>
+        <form class="seed-form" data-seed-form><label class="visually-hidden" for="seed">Seed</label><input id="seed" type="number" min="0" max="99999" inputmode="numeric" placeholder="Seed, e.g. 1670"><button class="button button--small button--ghost" type="submit">Draw</button></form>
+      </div>
+      <div class="lab-group"><p>Output</p>
+        <div class="button-row"><button class="button button--small" type="button" data-print>Download 300 dpi print</button><button class="button button--small button--ghost" type="button" data-view-toggle>Poster / street only</button></div>
+        <p class="muted" style="font-size:.82rem">The print is the whole poster at 3300 × 5100 px, 11 × 17 in at 300 dpi: the same file that went to the printer.</p>
+      </div>
+      <div class="lab-group"><p>Keys</p>
+        <div class="keys"><kbd>1</kbd><span>to <kbd>6</kbd> switch city</span><kbd>N</kbd><span>new street (or click the poster)</span><kbd>R</kbd><span>back to the poster’s own seed</span><kbd>B</kbd><span>watch it build</span><kbd>V</kbd><span>poster or street only</span><kbd>P</kbd><span>save the 300 dpi print</span><kbd>S</kbd><span>save what’s on screen</span></div>
+      </div>
+      <div class="lab-links">
+        <a class="text-link" href="../../sketch/sketch.js">Read sketch.js →</a>
+        <a class="text-link" href="https://github.com/driegs17-alt/final_project/blob/main/sketch/sketch.js" rel="noopener noreferrer">sketch.js on GitHub →</a>
+        <a class="text-link" href="../process/index.html">How it was made →</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer"><div class="footer-meta"><p>© 2026 Dylan Riegert. ARGD 4190 · Final project, University of Georgia, Fall 2026.</p>
+    <p>Drawn with <a href="https://p5js.org" rel="noopener noreferrer">p5.js</a>. Set in Instrument Serif and Inter.</p></div></footer>
+
+<script src="../../assets/vendor/p5.min.js" defer></script>
+<script src="../../sketch/sketch.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/sketch-controls.js" defer></script>
+
+</body>
+</html>

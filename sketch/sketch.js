@@ -34,7 +34,7 @@ const PW = 1100, PH = 1700;              // poster: 11 × 17 in at 100 units per
 const M = 55;                            // poster margin
 const FIELD = { x: M, y: 305.67, w: PW - 2 * M };
 FIELD.h = FIELD.w * FH / FW;
-const PAPER = '#F4F0E5', INK = '#1B1A15', INK2 = '#45433B', INK3 = '#5A574F';
+const PAPER = '#F1E8D3', INK = '#1B1A15', INK2 = '#45433B', INK3 = '#5A574F';
 const PRINT_SCALE = 3;                   // 1100 × 3 = 3300 px = 11 in at 300 dpi
 let C;                                   // current city
 
@@ -260,7 +260,8 @@ function renderPoster(S, t = 1) {
   lines.forEach((ln, i) => type(g, ln, PW - M, 241 + i * 17.7, { size: 12.4, align: 'right' }));
   c.globalAlpha = 1;
 
-  // the street
+  // the street, inside its plate mark
+  plateMark(g, c);
   c.drawImage(field.elt, FIELD.x, FIELD.y, FIELD.w, FIELD.h);
 
   // palette strip
@@ -285,9 +286,12 @@ function renderPoster(S, t = 1) {
     : 'Street generated in p5.js · seed ' + SEED + '.';
   type(g, 'A series of six cities and the colours they are built from.', M, 1631.3, { size: 10.45, color: INK2 });
   type(g, seedLine, M, 1646.7, { size: 10.45, color: INK2 });
-  type(g, 'Façades', PW - M, 1631.3, { size: 10.45, color: INK2, align: 'right' });
+  type(g, 'Designed & printed by Dylan Riegert', PW - M, 1631.3, { size: 10.45, color: INK2, align: 'right' });
   type(g, 'No. ' + C.no + ' — ' + C.name, PW - M, 1646.7, { size: 10.45, color: INK2, align: 'right' });
+  vintageSeal(g, c, PW / 2, 1588);
+  chopMark(g, c);
   c.globalAlpha = 1;
+  agedPaper(g, c);
   g.pop();
   return g;
 }
@@ -417,7 +421,7 @@ const hx = (c) => (typeof c === 'string' ? c : c.toString('#rrggbb'));
 // One light for the whole street: it comes from the sun's side, so everything
 // that projects from a wall (sills, cornices, shutters, iron) drops a crisp
 // shadow away from it. Shadows are flat and translucent, like a second ink pass.
-let LX = 1;                                   // +1: shadows fall to the right
+let SUNX = 500, LX = 1;                                   // +1: shadows fall to the right
 const SH = 'rgba(46, 28, 52, 0.2)';           // shadow ink
 const SH2 = 'rgba(46, 28, 52, 0.11)';         // soft shadow ink
 const ctx = (g) => g.drawingContext;
@@ -559,7 +563,7 @@ function street(g, t = 1, layer = null) {
   const G = (k) => (layer ? layer(k) : g);
   LAST = null;
   const sx = random(0.18, 0.82) * FW, sy = random(150, 260), sd = random(150, 210);
-  LX = sx < FW / 2 ? 1 : -1;
+  LX = sx < FW / 2 ? 1 : -1; SUNX = sx;
   const sunT = easeOut(clamp01(t / 0.55));
   sky(G('sky'), sx, sy, sd, layer ? null : sunT);
   const back = { charleston: charlestonDistance, amsterdam: amsterdamDistance, lisbon: lisbonDistance, paris: parisDistance, havana: havanaDistance, jaipur: jaipurDistance }[CITY];
@@ -851,6 +855,7 @@ function charlestonDistance(g, sx) {
   g.fill(stone); g.triangle(st - 18, 236, st + 18, 236, st, 120);
   g.fill(side); g.triangle(st, 236, LX > 0 ? st + 18 : st - 18, 236, st, 120);
   g.fill(far); g.circle(st, 116, 8); g.rect(st - 1, 90, 2, 24); g.triangle(st, 96, st + 16, 100, st, 104);
+  ravenelBridge(g);
 }
 
 // in front: brick walk, granite curb, cobbles, palmettos and gas lamps
@@ -1090,6 +1095,7 @@ function amsterdamDistance(g, sx) {
   half(216, 32, 40); g.rect(tx - 20, 210, 40, 6);
   g.fill(mix(P(0), C.sky, 0.45)); g.ellipse(tx, 196, 34, 30); g.rect(tx - 15, 196, 30, 12);
   g.fill(mix(C.sun, C.sky, 0.3)); g.rect(tx - 2, 150, 4, 34); g.circle(tx, 176, 10); g.triangle(tx, 140, tx - 5, 152, tx + 5, 152);
+  gooyerMill(g);
 }
 function bike(g, x, y, col, flip, ink) {
   const r = 13, d = flip ? -1 : 1, rx = x, fx = x + 42 * d, m = ink || '#1F1E1C';
@@ -1237,6 +1243,7 @@ function lisbonDistance(g, sx) {
     g.fill(roofc); g.quad(hx0 - 3, base - hh, hx0 + hw + 3, base - hh, hx0 + hw - 4, base - hh - 8, hx0 + 4, base - hh - 8);
     g.fill(mix(C.sky, P(0), 0.3)); g.rect(hx0 + hw * 0.3, base - hh + 7, 4, 6); g.rect(hx0 + hw * 0.65, base - hh + 7, 4, 6);
   }
+  santaJusta(g);
 }
 function tram(g, x, y, ink) {
   const yel = ink || mix(P(2), '#F6C928', 0.55), cream = ink || '#F3EEDF', dark = ink || '#2B2A27', L = 300, H = 128;
@@ -1404,6 +1411,7 @@ function parisDistance(g, sx) {
   g.fill(far); g.rect(tx - 96, 574, 192, 3); g.rect(tx - 34, 222, 68, 3);
   // zinc rooftops and chimneys
   for (let k = 0; k < 10; k++) { const rx = random(-30, FW), rw = random(120, 220), ry = random(330, 420); g.fill(mix(C.sky, P(1), 0.22)); g.quad(rx, ry + 40, rx + rw, ry + 40, rx + rw - 20, ry, rx + 20, ry); g.rect(rx, ry + 40, rw, GY - ry); g.rect(rx + random(20, rw - 30), ry - 20, 16, 22); }
+  sacreCoeur(g);
 }
 function bistroSet(g, x, y, ink) {
   const m = ink || P(2), top = ink || '#EDE7DA', cane = ink || mix(P(4), '#C69B5E', 0.75);
@@ -1542,6 +1550,7 @@ function havanaDistance(g, sx) {
   g.stroke(mix(C.sky, P(4), 0.1)); g.strokeWeight(1.2); for (let k = -3; k <= 3; k++) { g.noFill(); g.arc(cx, 272, k * 36, 170, PI, TWO_PI); } g.noStroke();
   g.fill(far); g.rect(cx - 14, 168, 28, 26); g.arc(cx, 170, 28, 28, PI, TWO_PI); g.rect(cx - 2, 140, 4, 22);
   for (let k = 0; k < 8; k++) { const rx = random(-40, FW), rw = random(120, 200), ry = random(560, 640); g.fill(mix(C.sky, P(4), 0.18)); g.rect(rx, ry, rw, GY - ry); }
+  morroLighthouse(g);
 }
 function royalPalm(g, x, base, h, ink) {
   const ty = base - h, trunk = ink || mix('#BDB8AE', C.ground, 0.4);
@@ -1718,6 +1727,7 @@ function jaipurDistance(g, sx) {
   for (let k = 0; k < 5; k++) { const bx = random(FW), by = ridge(bx); g.rect(bx - 12, by - 34, 24, 34); g.arc(bx, by - 34, 24, 20, PI, TWO_PI); }
   for (let k = 0; k < 14; k++) { const rx = random(-30, FW), rw = random(60, 140), ry = random(560, 640); g.fill(near); g.rect(rx, ry, rw, GY - ry); for (let c = rx; c < rx + rw - 8; c += 14) g.rect(c, ry - 8, 8, 8, 4, 4, 0, 0); }
   kites(g);
+  samratYantra(g);
 }
 function kites(g) {
   for (let k = 0; k < 5; k++) {
@@ -1760,6 +1770,109 @@ function jaipurStreet(g, ws) {
 
 // ========================== 5. paper grain ==========================
 // Fine paper grain from a seeded hash, so a seed always prints the same sheet.
+// ---------- second landmarks: the local ones, on the far side from the first ----------
+// They use no random(), so every seed still draws exactly the same street.
+// on the sun's side of the street, clear of the sun's disc and of the first landmark
+function farSide() {
+  const d = LX > 0 ? SUNX : FW - SUNX;                  // sun's distance from its own edge
+  const off = d > 330 ? d * 0.38 : d + 210;
+  return LX > 0 ? off : FW - off;
+}
+function ravenelBridge(g) { g.push(); g.translate(0, -190); _ravenelBridge(g); g.pop(); g.fill(0, 0); }
+function _ravenelBridge(g) {                 // Ravenel Bridge: two diamond towers, cable fans
+  const x = farSide(), ink = mix(C.sky, P(2), 0.3), deck = 600;
+  g.stroke(mix(C.sky, P(2), 0.2)); g.strokeWeight(0.8);
+  for (const tx of [x - 80, x + 80]) for (let k = 1; k <= 8; k++) { g.line(tx, 330 + k * 12, tx - k * 22, deck); g.line(tx, 330 + k * 12, tx + k * 22, deck); }
+  g.noStroke(); g.fill(ink);
+  for (const tx of [x - 80, x + 80]) { g.quad(tx - 2, 300, tx + 2, 300, tx + 14, GY, tx - 14, GY); g.fill(C.sky); g.triangle(tx - 6, 640, tx + 6, 640, tx, 470); g.fill(ink); }
+  g.rect(x - 260, deck, 520, 7);
+}
+function gooyerMill(g) { g.push(); g.translate(0, -40); _gooyerMill(g); g.pop(); g.fill(0, 0); }
+function _gooyerMill(g) {                    // De Gooyer, the tall windmill on the Funenkade
+  const x = farSide(), ink = mix(C.sky, P(2), 0.32), side = mix(C.sky, P(2), 0.45);
+  g.fill(ink); g.quad(x - 34, GY, x + 34, GY, x + 20, 400, x - 20, 400);
+  g.fill(side); g.quad(x, GY, LX > 0 ? x + 34 : x - 34, GY, LX > 0 ? x + 20 : x - 20, 400, x, 400);
+  g.fill(ink); g.arc(x, 402, 46, 40, PI, TWO_PI); g.rect(x - 40, 560, 80, 6);
+  g.push(); g.translate(x, 392); g.rotate(0.35);
+  for (let k = 0; k < 4; k++) { g.rotate(HALF_PI); g.fill(ink); g.rect(-2, 0, 4, 150); g.fill(rgba(ink.toString('#rrggbb'), 0.55)); g.rect(4, 30, 22, 118); }
+  g.pop(); g.fill(ink); g.circle(x, 392, 10);
+}
+function santaJusta(g) { g.push(); g.translate(0, -110); _santaJusta(g); g.pop(); g.fill(0, 0); }
+function _santaJusta(g) {                    // Elevador de Santa Justa: iron neo-Gothic lift
+  const x = farSide(), ink = mix(C.sky, P(0), 0.3), lit = mix(C.sky, P(0), 0.16);
+  g.fill(ink); g.rect(x - 26, 300, 52, GY - 300);
+  g.fill(lit); for (let y = 312; y < GY - 20; y += 34) for (const ox of [-18, 4]) g.rect(x + ox, y, 14, 26, 7, 7, 0, 0);
+  g.fill(ink); g.rect(x - 32, 290, 64, 12); for (let k = 0; k < 5; k++) g.triangle(x - 32 + k * 16, 290, x - 24 + k * 16, 290, x - 28 + k * 16, 276);
+  g.rect(x - 14, 252, 28, 38); g.triangle(x - 14, 252, x + 14, 252, x, 236);
+  g.rect(LX > 0 ? x + 26 : x - 110, 300, 84, 8);                       // the walkway to the Carmo
+}
+function sacreCoeur(g) { g.push(); g.translate(0, -190); _sacreCoeur(g); g.pop(); g.fill(0, 0); }
+function _sacreCoeur(g) {                    // Sacré-Cœur on the Butte Montmartre
+  const x = farSide(), hill = mix(C.sky, P(1), 0.18), ink = mix(C.sky, '#ffffff', 0.35), sh = mix(C.sky, P(1), 0.28);
+  g.fill(hill); g.ellipse(x, 560, 520, 200);
+  g.fill(ink); g.rect(x - 70, 380, 140, 100); g.rect(x - 26, 320, 52, 60); g.arc(x, 322, 52, 64, PI, TWO_PI);
+  g.rect(x - 3, 266, 6, 26); for (const o of [-48, 48]) { g.rect(x + o - 13, 356, 26, 30); g.arc(x + o, 358, 26, 32, PI, TWO_PI); g.rect(x + o - 1.5, 330, 3, 14); }
+  g.rect(x + (LX > 0 ? -96 : 70), 330, 26, 150); g.arc(x + (LX > 0 ? -83 : 83), 332, 26, 30, PI, TWO_PI);
+  g.fill(sh); for (let k = -2; k <= 2; k++) g.rect(x + k * 24 - 6, 420, 12, 34, 6, 6, 0, 0);
+}
+function morroLighthouse(g) { g.push(); g.translate(0, -180); _morroLighthouse(g); g.pop(); g.fill(0, 0); }
+function _morroLighthouse(g) {               // El Morro: the fortress and its lighthouse
+  const x = farSide(), ink = mix(C.sky, P(4), 0.3), side = mix(C.sky, P(0), 0.3);
+  g.fill(ink); g.quad(x - 150, GY, x + 150, GY, x + 120, 560, x - 120, 560);
+  for (let k = -120; k < 120; k += 20) g.rect(x + k, 548, 12, 14);
+  g.quad(x - 18, 560, x + 18, 560, x + 12, 330, x - 12, 330);
+  g.fill(side); g.quad(x, 560, LX > 0 ? x + 18 : x - 18, 560, LX > 0 ? x + 12 : x - 12, 330, x, 330);
+  g.fill(ink); g.rect(x - 18, 322, 36, 8); g.fill(mix(C.sun, C.sky, 0.2)); g.rect(x - 9, 300, 18, 22);
+  g.fill(ink); g.arc(x, 300, 22, 20, PI, TWO_PI);
+}
+function samratYantra(g) { g.push(); g.translate(0, -170); _samratYantra(g); g.pop(); g.fill(0, 0); }
+function _samratYantra(g) {                  // Jantar Mantar's Samrat Yantra, the giant sundial
+  const x = farSide(), ink = mix(C.sky, P(3), 0.42), side = mix(C.sky, P(4), 0.4);
+  g.fill(ink); g.triangle(x - 110, 600, x + 40, 600, x + 40, 330);
+  g.fill(side); g.rect(x + 40, 330, 10, 270);
+  g.stroke(mix(C.sky, P(1), 0.4)); g.strokeWeight(2); for (let k = 1; k < 9; k++) g.line(x - 110 + k * 16.6, 600 - k * 30, x - 110 + k * 16.6 + 4, 600 - k * 30); g.noStroke();
+  g.fill(ink); g.arc(x - 30, 600, 220, 120, 0, PI); g.arc(x + 110, 600, 160, 90, 0, PI);
+  g.rect(x - 150, 600, 320, GY - 600);
+}
+
+// ---------- the stamperia finish: aged paper, plate mark, vintage seal ----------
+function agedPaper(g, c) {
+  const v = c.createRadialGradient(PW / 2, PH / 2, PH * 0.3, PW / 2, PH / 2, PH * 0.75);
+  v.addColorStop(0, 'rgba(120,90,40,0)'); v.addColorStop(1, 'rgba(120,90,40,0.10)');
+  c.fillStyle = v; c.fillRect(0, 0, PW, PH);
+}
+function plateMark(g, c) {                  // double rule around the street, like an etching plate
+  c.save(); c.strokeStyle = INK; c.lineWidth = 0.9;
+  c.strokeRect(FIELD.x - 6, FIELD.y - 6, FIELD.w + 12, FIELD.h + 12);
+  c.lineWidth = 0.4; c.strokeRect(FIELD.x - 9.5, FIELD.y - 9.5, FIELD.w + 19, FIELD.h + 19);
+  c.restore();
+}
+function vintageSeal(g, c, x, y) {          // the seed as a wine-label vintage: ANNATA 1670
+  c.save(); c.translate(x, y); c.rotate(-0.08);
+  c.strokeStyle = '#7A2631'; c.fillStyle = '#7A2631'; c.globalAlpha *= 0.85;
+  c.lineWidth = 1.4; c.beginPath(); c.arc(0, 0, 46, 0, Math.PI * 2); c.stroke();
+  c.lineWidth = 0.6; c.beginPath(); c.arc(0, 0, 41, 0, Math.PI * 2); c.stroke();
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '500 7.4px ' + SANS; ringText(c, 'DYLAN RIEGERT  ·  STAMPERIA FAÇADES  ·  ', 34.5);
+  c.font = 'italic 400 25px ' + SERIF; c.fillText(String(SEED), 0, 4);
+  c.font = '600 6.2px ' + SANS; c.fillText('A N N A T A', 0, -13);
+  c.restore();
+}
+function chopMark(g, c) {                  // blind-embossed monogram, lower right, like a printer's chop
+  const x = PW - M - 22, y = 1588;
+  c.save(); c.font = 'italic 400 30px ' + SERIF; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1.2; c.strokeRect(x - 21, y - 21, 42, 42);
+  c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillText('DR', x - 0.8, y - 0.8);
+  c.strokeStyle = 'rgba(90,70,40,0.22)'; c.lineWidth = 1; c.strokeRect(x - 20, y - 20, 42, 42);
+  c.fillStyle = 'rgba(90,70,40,0.2)'; c.fillText('DR', x + 0.6, y + 0.6);
+  c.restore();
+}
+function ringText(c, str, r) {
+  const chars = [...str], ws = chars.map((ch) => c.measureText(ch).width), total = ws.reduce((a, b) => a + b, 0);
+  const k = (Math.PI * 2) / total; let a = 0;                // letters spaced by their own widths
+  chars.forEach((ch, i) => { c.save(); c.rotate(a + ws[i] * k / 2); c.fillText(ch, 0, -r); c.restore(); a += ws[i] * k; });
+}
+
 function grain(g) {
   g.loadPixels();
   const px = g.pixels, n = px.length;

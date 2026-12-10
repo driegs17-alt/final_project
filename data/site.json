@@ -3,6 +3,8 @@
     "_readme": "Shop settings. After editing, run: python3 tools/build.py. See shop/SETUP.md.",
     "status": "preview",
     "_status": "preview = cart works, checkout says 'opening soon' · live = checkout goes to Shopify (needs domain + token + variant ids) · closed = no buy buttons",
+    "checkout_provider": "stripe",
+    "_checkout_provider": "stripe = each variant's stripe_link (Stripe Payment Link, no monthly fee) · shopify = Storefront API cart (needs domain + token + variant ids)",
     "currency": "USD",
     "shopify_domain": "",
     "storefront_token": "",
@@ -50,9 +52,11 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "St. Michael’s steeple and the Ravenel Bridge"
     },
     {
       "city": "amsterdam",
@@ -90,9 +94,11 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "The Westerkerk tower and De Gooyer windmill"
     },
     {
       "city": "lisbon",
@@ -130,9 +136,11 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "São Jorge Castle and the Elevador de Santa Justa"
     },
     {
       "city": "paris",
@@ -170,9 +178,11 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "The Eiffel Tower and Sacré-Cœur"
     },
     {
       "city": "havana",
@@ -210,9 +220,11 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "El Capitolio and El Morro lighthouse"
     },
     {
       "city": "jaipur",
@@ -250,9 +262,24 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "Nahargarh Fort and the Samrat Yantra at Jantar Mantar"
     }
-  ]
+  ],
+  "bundle": {
+    "slug": "set",
+    "name": "The complete series",
+    "note": "All six streets, Charleston to Jaipur, printed together and shipped in one tube.",
+    "variants": [
+      {
+        "title": "Six 11 × 17 in prints · Unframed",
+        "price": 190,
+        "shopify_variant_id": "",
+        "stripe_link": ""
+      }
+    ]
+  }
 }

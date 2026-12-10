@@ -15,9 +15,9 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
 
 :root {
-    --paper: #f4f0e5;          /* the posters' paper */
-    --paper-2: #ebe5d6;
-    --card: #fbf9f3;
+    --paper: #f1e8d3;          /* the posters' paper */
+    --paper-2: #e6dbc1;
+    --card: #f8f1e0;
     --ink: #1b1a15;            /* the posters' ink */
     --muted: #67635a;
     --line: rgba(27, 26, 21, 0.14);
@@ -525,3 +525,65 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     .buy-bar { display: flex; }
     .product-stage { padding: 32px 36px 56px; }
 }
+
+/* ---- bundle: the complete series ---- */
+.bundle-banner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(56px, 7vw, 96px); padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--paper-2); text-decoration: none; color: inherit; }
+.bundle-stack { display: flex; justify-content: center; }
+.bundle-stack img { width: 22%; margin-left: -6%; box-shadow: var(--shadow-print); transition: transform 600ms var(--ease); }
+.bundle-stack img:first-child { margin-left: 0; }
+.bundle-stack img:nth-child(odd) { transform: translateY(10px); }
+.bundle-banner:hover .bundle-stack img { transform: translateY(-6px); }
+.bundle-price { margin: 18px 0 14px; display: flex; gap: 12px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.bundle-price strong { font-size: 1.6rem; }
+.bundle-price s { color: var(--muted); }
+.bundle-price span { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--vino); color: var(--paper); }
+.set-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.set-grid a { display: grid; place-items: center; padding: 12% 10%; border-radius: 4px; background: var(--sky); }
+.set-grid img { box-shadow: var(--shadow-print); }
+.set-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line, rgba(27,26,21,.14)); }
+.set-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line, rgba(27,26,21,.14)); }
+.set-list a { text-decoration: none; }
+.set-list a span { color: var(--muted); font-size: .85rem; margin-right: 8px; }
+.cart-status a.button { margin-top: 10px; }
+@media (max-width: 760px) {
+  .bundle-banner { grid-template-columns: 1fr; }
+  .set-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.button--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+
+/* ---- Stamperia: vintage Italian print shop + vineyard ---- */
+:root { --vino: #7a2631; --olive: #5f6136; --accent: var(--vino); }
+body { background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.35), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(120,90,40,.10), transparent 60%); background-attachment: fixed; }
+.eyebrow { color: var(--vino); }
+.button { background: var(--vino); border-color: var(--vino); }
+.button:hover { background: var(--ink); border-color: var(--ink); }
+.button--ghost { background: transparent; color: var(--vino); border-color: var(--vino); }
+.notice { background: transparent; border: 1px solid var(--olive); color: var(--olive); }
+.notice::before { content: "❦"; font-family: var(--serif); }
+.perks { border-color: var(--line-strong); }
+.print-card-media::after { inset: 10px; border: 1px solid rgba(27,26,21,.32); box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), inset 0 0 0 4px rgba(27,26,21,.18); }
+.print-no { font-family: var(--serif); font-style: italic; letter-spacing: .02em; }
+.print-card-text .annata { grid-column: 1 / -1; font: italic 400 .95rem/1 var(--serif); color: var(--vino); }
+.seed-note { border: 1px solid var(--vino); outline: 1px solid var(--vino); outline-offset: -5px; text-align: center; padding: 22px; }
+.seed-note strong { color: var(--vino); }
+.signature { display: flex; align-items: center; gap: 14px; margin-top: clamp(48px, 6vw, 80px); color: var(--muted); font-size: .85rem; }
+.signature::before, .signature::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.signature strong { font: italic 400 1.5rem/1 var(--serif); color: var(--ink); }
+.bundle-banner { border: 1px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -8px; }
+
+/* ---- shop functionality ---- */
+.stage-poster img[data-showcase-img] { transition: opacity 180ms ease; }
+a.stage { text-decoration: none; }
+.buy-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 16px; }
+.qty--lg { margin: 0; height: 50px; }
+.qty--lg button { width: 40px; height: 48px; font-size: 1.1rem; }
+.qty--lg input { width: 34px; border: 0; background: none; text-align: center; font: inherit; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.qty--lg input::-webkit-outer-spin-button, .qty--lg input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.product-thumbs button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; }
+.product-thumbs button:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+.viewer { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 4vmin; background: rgba(27, 26, 21, .88); cursor: zoom-out; }
+.viewer[hidden] { display: none; }
+.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.viewer-close { position: absolute; top: 16px; right: 16px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--paper); font-weight: 500; }
+.cart-legal { margin-top: 10px; font-size: .75rem; color: var(--muted); }
+.cart-legal a { color: inherit; }

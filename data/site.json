@@ -2,7 +2,7 @@
   "shop": {
     "_readme": "Shop settings. After editing, run: python3 tools/build.py. See shop/SETUP.md.",
     "status": "preview",
-    "_status": "preview = cart works, checkout says 'opening soon' · live = checkout goes to Shopify (needs domain + token + variant ids) · closed = no buy buttons",
+    "_status": "preview = cart works, checkout says 'opening soon' · live = real checkout (provider below) · closed = no buy buttons",
     "currency": "USD",
     "shopify_domain": "",
     "storefront_token": "",
@@ -11,7 +11,9 @@
     "instagram": "dylan.riegertt",
     "portfolio": "https://driegs17-alt.github.io/Dylan_Riegert/",
     "repo": "https://github.com/driegs17-alt/final_project",
-    "pages": "https://driegs17-alt.github.io/final_project/"
+    "pages": "https://driegs17-alt.github.io/final_project/",
+    "provider": "stripe",
+    "_provider": "stripe = each variant's stripe_link (Stripe Payment Link, no monthly fee) · shopify = Storefront API cart (needs domain + token + variant ids)"
   },
   "prints": [
     {
@@ -48,9 +50,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -88,9 +106,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -128,9 +162,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -168,9 +218,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -208,9 +274,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -248,9 +330,25 @@
       ],
       "variants": [
         {
-          "title": "11 × 17 in · Unframed",
+          "title": "11 × 17 in · Archival matte print",
+          "short": "Print",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "13 × 19 in · Fine-art sheet, hand-trimmed",
+          "short": "Large",
+          "price": 56,
+          "shopify_variant_id": "",
+          "stripe_link": ""
+        },
+        {
+          "title": "11 × 17 in · Framed, black wood",
+          "short": "Framed",
+          "price": 110,
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     }

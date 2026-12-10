@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  FAÇADES — presentation deck. 1920 × 1080 slides, scaled to the window.
+  ← → / space / click to move · F = full screen · #5 in the URL opens slide 5.
+  FACADES_presentation.pdf is printed from this file (tools/make-deck.js).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAÇADES — Presentation · Dylan Riegert · ARGD 4190</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; }
+  @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-normal.woff2") format("woff2"); font-style: normal; }
+  @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --paper: #F4F0E5; --paper2: #EBE5D6; --ink: #1B1A15; --muted: #6A665C; --line: rgba(27,26,21,.85); --soft: rgba(27,26,21,.14); --accent: #C25E3A; --green: #22352D; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #111; overflow: hidden; }
+  body { font: 400 26px/1.45 Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+  .slide { position: absolute; inset: 0; display: none; padding: 72px 96px 64px; background: var(--paper); overflow: hidden; }
+  .slide.is-on { display: block; }
+  .bar { position: absolute; left: 96px; right: 96px; top: 56px; display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1.5px solid var(--line); font-size: 17px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .foot { position: absolute; left: 96px; right: 96px; bottom: 44px; display: flex; justify-content: space-between; font-size: 17px; color: var(--muted); }
+  .body { position: absolute; left: 96px; right: 96px; top: 150px; bottom: 110px; }
+  h1, h2, h3 { font-family: "Instrument Serif", serif; font-weight: 400; line-height: .95; letter-spacing: -.015em; }
+  h2 { font-size: 112px; font-style: italic; }
+  h3 { font-size: 46px; }
+  .kicker { margin-bottom: 18px; color: var(--accent); font: italic 400 34px/1 "Instrument Serif", serif; }
+  .lede { font-size: 30px; line-height: 1.45; max-width: 30em; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; height: 100%; }
+  .stack { display: flex; flex-direction: column; gap: 28px; }
+  .list { list-style: none; border-top: 1.5px solid var(--line); }
+  .list li { display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--soft); font-size: 25px; }
+  .list b { font: italic 400 34px/1 "Instrument Serif", serif; color: var(--accent); }
+  .list strong { font-weight: 600; }
+  .shadow { box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 40px 70px -34px rgba(0,0,0,.55); }
+  .link { display: inline-flex; gap: 14px; align-items: baseline; padding: 14px 22px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 21px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .link span { color: var(--muted); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; }
+  img { display: block; max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; font-size: 21px; }
+  th, td { padding: 13px 18px 13px 0; border-bottom: 1px solid var(--soft); text-align: left; vertical-align: top; }
+  th { border-bottom: 1.5px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  td:first-child { font: italic 400 34px/1 "Instrument Serif", serif; white-space: nowrap; }
+  code { font: 500 .9em ui-monospace, Menlo, monospace; }
+  .dark { background: var(--green); color: var(--paper); }
+  .dark .bar { border-color: rgba(244,240,229,.7); }
+  .dark .foot, .dark .muted { color: rgba(244,240,229,.7); }
+  .dark .kicker { color: #F2D58E; }
+  .nav { position: fixed; right: 18px; bottom: 14px; z-index: 5; color: rgba(255,255,255,.55); font: 500 13px Inter, sans-serif; }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: none; overflow: visible; height: auto; }
+    .deck { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; display: block !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+    .nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 · Title -->
+<section class="slide">
+  <div class="bar"><span>Final project · Brand identity with p5.js</span><span>ARGD 4190 · Fall 2026</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 820px;gap:80px;align-items:center">
+    <div>
+      <h1 style="font-size:290px;font-style:italic;line-height:.8;margin-left:-10px">Façades</h1>
+      <p style="margin-top:40px;font:italic 400 62px/1.05 'Instrument Serif',serif;max-width:12em">Six cities and the colours they are built from.</p>
+      <p style="margin-top:56px;font-size:28px"><strong>Dylan Riegert</strong> <span class="muted">· University of Georgia</span></p>
+    </div>
+    <img src="../mockups/series.jpg" alt="" class="shadow" style="height:800px;width:auto;justify-self:end">
+  </div>
+  <div class="foot"><span>Façades</span><span>01</span></div>
+</section>
+
+<!-- 2 · Idea -->
+<section class="slide">
+  <div class="bar"><span>01 · Idea</span><span>Façades</span></div>
+  <div class="body grid2" style="grid-template-columns:1.05fr .95fr">
+    <div class="stack" style="justify-content:center">
+      <h2>Every city has a face.</h2>
+      <p class="lede">You can tell where you are from a single street: Charleston’s shutters, Amsterdam’s gables, Lisbon’s tiles. Façades is a poster series and identity built on that idea.</p>
+      <p class="lede">One p5.js system draws a street for each city. The layout, type and structure never change. What changes is the city’s <strong>grammar</strong> (how its houses are built) and its <strong>palette</strong>, five colours taken from the place.</p>
+    </div>
+    <ul class="list" style="align-self:center">
+      <li><b>01</b><span>One system, one layout, so the six posters read as a single identity.</span></li>
+      <li><b>02</b><span>Each city gets its own architecture and colour, so every poster has its own personality.</span></li>
+      <li><b>03</b><span>Every street is generated. The seed is a year from the city’s history: Charleston 1670, Lisbon 1755, Jaipur 1727.</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Façades</span><span>02</span></div>
+</section>
+
+<!-- 3 · The format -->
+<section class="slide">
+  <div class="bar"><span>01 · Identity system</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:560px 1fr;gap:96px;align-items:center">
+    <img src="../assets/img/posters/charleston.jpg" alt="" class="shadow" style="height:820px;width:auto">
+    <div class="stack">
+      <h2 style="font-size:96px">The format</h2>
+      <ul class="list">
+        <li><b>01</b><span><strong>Header.</strong> Series name, number out of six, GPS coordinates. Data as the city’s address.</span></li>
+        <li><b>02</b><span><strong>City name.</strong> Instrument Serif Italic, as large as the name allows. The one expressive type moment.</span></li>
+        <li><b>03</b><span><strong>The street.</strong> Generated from the city’s grammar. Same frame, same sun, same street line on every poster.</span></li>
+        <li><b>04</b><span><strong>Palette strip.</strong> Five swatches named after the landscape, with hex values. The key to the image.</span></li>
+        <li><b>05</b><span><strong>Colophon.</strong> The seed and why: Charleston is seed 1670, the year it was founded.</span></li>
+      </ul>
+      <div style="display:flex;gap:48px;align-items:baseline;font-size:20px" class="muted"><span><span style="font:italic 64px/1 'Instrument Serif';color:var(--ink)">Aa</span>&nbsp; Instrument Serif Italic</span><span><span style="font:500 52px/1 Inter;color:var(--ink)">Aa</span>&nbsp; Inter</span><span>Paper #F4F0E5 · Ink #1B1A15</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Façades</span><span>03</span></div>
+</section>
+
+<!-- 4 · Directions left behind -->
+<section class="slide">
+  <div class="bar"><span>02 · Iteration &amp; process</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 500px;gap:96px;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:96px">Two directions I left behind</h2>
+      <ul class="list">
+        <li><b>01</b><span><strong>Still.</strong> A flow field where the word is the only calm area. Strong, but too close to my earlier sketch <em>Undercurrent</em>, which already used a flow field.</span></li>
+        <li><b>02</b><span><strong>Open Windows.</strong> One generated building whose lit windows spell OPEN. It got me to architecture and a window grammar in code, but the cartoon night scene felt corny.</span></li>
+        <li><b>03</b><span><strong>What carried over.</strong> Generating architecture from rules, flat colour, a fixed layout, and the seed as an edition number.</span></li>
+      </ul>
+      <a class="link" href="https://github.com/driegs17-alt/final_project/tree/main/sketch/explorations/open-windows"><span>Exploration sketch</span>sketch/explorations/open-windows</a>
+    </div>
+    <img src="../process/open-windows-poster.jpg" alt="" class="shadow" style="height:780px;width:auto">
+  </div>
+  <div class="foot"><span>Façades</span><span>04</span></div>
+</section>
+
+<!-- 5 · Six grammars -->
+<section class="slide">
+  <div class="bar"><span>02 · Iteration &amp; process</span><span>Façades</span></div>
+  <div class="body">
+    <h2 style="font-size:96px;margin-bottom:36px">Six grammars</h2>
+    <table>
+      <thead><tr><th>City</th><th>Houses</th><th>Roof</th><th>Windows</th><th>Street</th></tr></thead>
+      <tbody>
+        <tr><td>Charleston</td><td>3–4 floors, 2–3 bays, pastel stucco</td><td>Flat, stepped or curved parapet, dentil cornice</td><td>6-over-6 sash, louvered shutters, fanlight doors, iron balconies</td><td>Brick walk, palmetto, gas lamps</td></tr>
+        <tr><td>Amsterdam</td><td>Narrow, 4–5 floors, brick</td><td>Step, neck, bell or spout gable, hoist beam</td><td>Wide white sash grids</td><td>Canal with reflections, bikes</td></tr>
+        <tr><td>Lisbon</td><td>3–4 floors, azulejo tile or ochre</td><td>Terracotta eaves</td><td>Tall French windows, stone surrounds, iron balconies</td><td>Calçada waves, the 28 tram</td></tr>
+        <tr><td>Paris</td><td>Haussmann blocks, 5 floors + mansard</td><td>Zinc mansard, dormers, chimney pots</td><td>Continuous balconies on floors 2 and 5</td><td>Shopfronts, awnings, café</td></tr>
+        <tr><td>Havana</td><td>2–3 floors over an arcade</td><td>Parapet with white cornice</td><td>Arched louvered doors, stained-glass fans</td><td>Portales, a ’50s car</td></tr>
+        <tr><td>Jaipur</td><td>3–4 floors, terracotta pink</td><td>Crenellations, chhatri domes</td><td>Cusped arches, jali lattice, jharokhas</td><td>Sandstone, a rickshaw</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Façades</span><span>05</span></div>
+</section>
+
+<!-- 6 · First pass -->
+<section class="slide">
+  <div class="bar"><span>02 · Iteration &amp; process</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1080px 1fr;gap:72px;align-items:center">
+    <img src="../process/first-pass.jpg" alt="" style="border-radius:6px">
+    <div class="stack">
+      <h2 style="font-size:96px">First pass</h2>
+      <p style="font-size:24px">The first full run of all six grammars. The system worked, but:</p>
+      <ul class="list">
+        <li><b>01</b><span>Havana’s faded patches spilled into the sky.</span></li>
+        <li><b>02</b><span>Jaipur’s jali lattice leaked across whole walls.</span></li>
+        <li><b>03</b><span>Lisbon’s tiles read as dots, not azulejos.</span></li>
+        <li><b>04</b><span>Arches stayed square: <code>rect()</code> takes corner radii as separate numbers, not an array.</span></li>
+      </ul>
+      <p style="font-size:22px" class="muted">Fixes: clip paths, a real tile motif on a 20-unit grid, proper radii.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Façades</span><span>06</span></div>
+</section>
+
+<!-- 7 · v1 → final -->
+<section class="slide">
+  <div class="bar"><span>02 · Iteration &amp; process</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1100px;gap:72px;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:96px">Version 1 looked cheap</h2>
+      <p style="font-size:24px">Flat shapes, no light, nothing happening on the street. I kept the layout, palettes and seeds and redrew every city.</p>
+      <ul class="list">
+        <li><b>01</b><span><strong>Light.</strong> One sun, so sills, shutters and iron cast shadows.</span></li>
+        <li><b>02</b><span><strong>Materials.</strong> Reflecting glass, curtains, plaster, brick, zinc.</span></li>
+        <li><b>03</b><span><strong>Landmarks</strong> in the haze: St. Michael’s, the Eiffel Tower, the Capitolio.</span></li>
+        <li><b>04</b><span><strong>Street life.</strong> A palmetto, bikes, the 28 tram, a ’50s car.</span></li>
+      </ul>
+    </div>
+    <div>
+      <img src="../mockups/charleston-before-after.jpg" alt="" style="border-radius:6px">
+      <p class="muted" style="font-size:18px;margin-top:12px;display:flex;justify-content:space-between"><span>Version 1 · sketch/explorations/v1-flat</span><span>Final · sketch/</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>Façades</span><span>07</span></div>
+</section>
+
+<!-- 8 · One sketch, six cities -->
+<section class="slide">
+  <div class="bar"><span>03 · Final system</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1110px;gap:72px;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:96px">One sketch, six cities</h2>
+      <p style="font-size:24px">Houses are laid edge to edge at random widths from the city’s range, then the row is scaled to fit the frame exactly. Every colour comes from the five-swatch palette.</p>
+      <p style="font-size:22px" class="muted">Keys: 1–6 city · N or click = new street · R = the poster’s seed · B = build · P = 300 dpi print</p>
+      <a class="link" href="https://driegs17-alt.github.io/final_project/sketch/"><span>Live sketch</span>final_project/sketch</a>
+      <a class="link" href="https://github.com/driegs17-alt/final_project/blob/main/sketch/sketch.js"><span>Code</span>sketch/sketch.js on GitHub</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <img src="../assets/img/posters/charleston-detail.jpg" alt=""><img src="../assets/img/posters/amsterdam-detail.jpg" alt=""><img src="../assets/img/posters/lisbon-detail.jpg" alt="">
+      <img src="../assets/img/posters/paris-detail.jpg" alt=""><img src="../assets/img/posters/havana-detail.jpg" alt=""><img src="../assets/img/posters/jaipur-detail.jpg" alt="">
+    </div>
+  </div>
+  <div class="foot"><span>Façades</span><span>08</span></div>
+</section>
+
+<!-- 9 · One file draws everything -->
+<section class="slide">
+  <div class="bar"><span>03 · Final system</span><span>Façades</span></div>
+  <div class="body grid2" style="grid-template-columns:1fr 1fr;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:96px">One file draws everything</h2>
+      <p class="lede" style="font-size:27px"><code>sketch.js</code> draws the whole poster, type and all. The same code runs the live sketch, the posters on the website and shop, the videos, and the print files.</p>
+    </div>
+    <ul class="list">
+      <li><b>→</b><span><strong>Live sketch.</strong> Switch city, roll a street, watch it build.</span></li>
+      <li><b>→</b><span><strong>Print file.</strong> Press P: the poster at 3300 × 5100 px, 11 × 17 in at 300 dpi.</span></li>
+      <li><b>→</b><span><strong>PDFs.</strong> <code>tools/render-prints.js</code> renders all six, <code>tools/make-pdfs.py</code> adds the 13 × 19 sheet with crop marks.</span></li>
+      <li><b>→</b><span><strong>Website + shop.</strong> Each product page draws its poster live, building itself on load.</span></li>
+      <li><b>→</b><span><strong>Motion.</strong> 4:5 videos rendered from the build animation, frame by frame.</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Façades</span><span>09</span></div>
+</section>
+
+<!-- 10 · Poster -->
+<section class="slide" style="background:#E9DCC4">
+  <div class="bar"><span>04 · Poster</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 560px;gap:96px;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:112px">No. 01, Charleston</h2>
+      <p class="lede" style="font-size:27px">The printed hero. Rendered by the sketch at 300 dpi, seed 1670.</p>
+      <ul class="list">
+        <li><b>01</b><span>Trim 11 × 17 in, PDF.</span></li>
+        <li><b>02</b><span>Sheet version: 13 × 19 in with 0.125 in bleed and crop marks, so the paper colour runs to the edge after trimming.</span></li>
+        <li><b>03</b><span>Epson inkjet, matte paper, printed at 100 % (no “fit to page”).</span></li>
+      </ul>
+      <a class="link" href="https://github.com/driegs17-alt/final_project/tree/main/poster"><span>Print files</span>final_project/poster</a>
+    </div>
+    <img src="../assets/img/posters/charleston.jpg" alt="" class="shadow" style="height:840px;width:auto">
+  </div>
+  <div class="foot"><span>Façades</span><span>10</span></div>
+</section>
+
+<!-- 11 · Series -->
+<section class="slide">
+  <div class="bar"><span>04 · The series</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:repeat(6,1fr);gap:28px;align-items:center;top:170px">
+    <img src="../assets/img/posters/charleston-thumb.jpg" alt="" class="shadow"><img src="../assets/img/posters/amsterdam-thumb.jpg" alt="" class="shadow"><img src="../assets/img/posters/lisbon-thumb.jpg" alt="" class="shadow">
+    <img src="../assets/img/posters/paris-thumb.jpg" alt="" class="shadow"><img src="../assets/img/posters/havana-thumb.jpg" alt="" class="shadow"><img src="../assets/img/posters/jaipur-thumb.jpg" alt="" class="shadow">
+  </div>
+  <div class="foot"><span>Charleston · Amsterdam · Lisbon · Paris · Havana · Jaipur</span><span>11</span></div>
+</section>
+
+<!-- 12 · Mockup wall -->
+<section class="slide" style="padding:0">
+  <img src="../mockups/mockup-wall.jpg" alt="" style="width:1920px;height:1080px;object-fit:cover">
+  <div class="foot" style="color:#5f5a50"><span>05 · Mockups · The series on a wall</span><span>12</span></div>
+</section>
+
+<!-- 13 · Tote + cards -->
+<section class="slide">
+  <div class="bar"><span>05 · Mockups</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center">
+    <figure><img src="../mockups/mockup-tote.jpg" alt="" style="border-radius:6px"><figcaption class="muted" style="font-size:20px;margin-top:12px">Canvas tote · one city per bag</figcaption></figure>
+    <figure><img src="../mockups/mockup-cards.jpg" alt="" style="border-radius:6px"><figcaption class="muted" style="font-size:20px;margin-top:12px">Postcard set with sleeve</figcaption></figure>
+  </div>
+  <div class="foot"><span>Façades</span><span>13</span></div>
+</section>
+
+<!-- 14 · Website + shop -->
+<section class="slide dark">
+  <div class="bar"><span>05 · Beyond the print</span><span>Façades</span></div>
+  <div class="body" style="display:grid;grid-template-columns:600px 1fr;gap:72px;align-items:center">
+    <div class="stack">
+      <h2 style="font-size:96px">A home and a shop</h2>
+      <p style="font-size:25px">The project site puts the brief first: sketch, poster, deck, process, mockups and credits. Then the shop, where each print draws itself live and sells as an archival 11 × 17.</p>
+      <a class="link" href="https://driegs17-alt.github.io/final_project/" style="color:var(--paper);border-color:rgba(244,240,229,.7)"><span style="color:rgba(244,240,229,.7)">Site</span>driegs17-alt.github.io/final_project</a>
+    </div>
+    <div style="position:relative;height:100%">
+      <img src="img/site-home.jpg" alt="" class="shadow" style="position:absolute;left:0;top:20px;width:860px;border-radius:8px">
+      <img src="img/site-product.jpg" alt="" class="shadow" style="position:absolute;right:0;bottom:10px;width:640px;border-radius:8px">
+    </div>
+  </div>
+  <div class="foot"><span>Façades</span><span>14</span></div>
+</section>
+
+<!-- 15 · Credits -->
+<section class="slide">
+  <div class="bar"><span>Credits, sources &amp; licenses</span><span>Façades</span></div>
+  <div class="body grid2" style="grid-template-columns:1.1fr .9fr">
+    <ul class="list" style="align-self:start">
+      <li><b>01</b><span><strong>p5.js</strong> 1.11.3 · Processing Foundation · LGPL 2.1 · p5js.org</span></li>
+      <li><b>02</b><span><strong>Generative Design</strong> (Gross, Bohnacker, Laub, Lazzeroni) · rule-based composition and parameterised grids</span></li>
+      <li><b>03</b><span><strong>Instrument Serif</strong> by Instrument · SIL Open Font License 1.1</span></li>
+      <li><b>04</b><span><strong>Inter</strong> by Rasmus Andersson · SIL Open Font License 1.1</span></li>
+      <li><b>05</b><span><strong>Architecture:</strong> Rainbow Row, Herengracht, Alfama, Haussmann Paris, Habana Vieja, Hawa Mahal. Drawn from general knowledge of the styles, not traced from photos.</span></li>
+    </ul>
+    <div class="stack">
+      <p style="font-size:24px">All sketch code, city grammars, palettes and mockup scenes were written for this project. No stock photos or mockup templates were used.</p>
+      <p style="font-size:24px">Code was developed with help from an AI coding assistant (Claude), directed and edited by me.</p>
+      <a class="link" href="https://github.com/driegs17-alt/final_project"><span>Repository</span>github.com/driegs17-alt/final_project</a>
+      <p style="margin-top:40px;font:italic 400 96px/.9 'Instrument Serif',serif">Thank you.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Dylan Riegert · ARGD 4190</span><span>15</span></div>
+</section>
+
+</div>
+<p class="nav" id="nav"></p>
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var deck = document.getElementById('deck'), nav = document.getElementById('nav');
+  var i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+    nav.textContent = (i + 1) + ' / ' + slides.length;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  });
+  addEventListener('click', function (e) { if (e.target.closest('a')) return; show(e.clientX > innerWidth / 3 ? i + 1 : i - 1); });
+  addEventListener('hashchange', function () { show((parseInt(location.hash.slice(1), 10) || 1) - 1); });
+  addEventListener('resize', fit);
+  window.showSlide = show;
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

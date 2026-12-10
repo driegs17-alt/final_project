@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process — FAÇADES</title>
+<meta name="description" content="How FAÇADES was made: explorations, six city grammars, the first pass and the redraw to print quality.">
+<meta name="author" content="Dylan Riegert">
+<meta property="og:title" content="Process — FAÇADES">
+<meta property="og:description" content="How FAÇADES was made: explorations, six city grammars, the first pass and the redraw to print quality.">
+<meta property="og:image" content="https://driegs17-alt.github.io/final_project/assets/img/posters/charleston.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E5">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add("js"); window.ROOT = "../"; window.SHOP = {"status": "preview", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt"};</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="course-strip"><div class="wrap"><span><strong>ARGD 4190 · Final project</strong><span class="cs-long"> · Generative brand identity in p5.js · Dylan Riegert · Fall 2026</span></span><a href="../index.html#project">View the deliverables →</a></div></div>
+<header class="site-header" data-header>
+  <div class="site-nav">
+    <a class="wordmark" href="../index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Six cities, one system</span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary"><ul class="nav-links"><li><a href="../index.html#project">Deliverables</a></li><li><a href="../sketch/index.html">Sketch</a></li><li><a href="../process/index.html" aria-current=page>Process</a></li><li><a href="../presentation/index.html">Presentation</a></li><li><a href="../shop/index.html">Shop</a></li><li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">Cart <span class="cart-count" data-cart-count>0</span></button></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+
+<header class="page-head wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">FAÇADES</a><span aria-hidden="true">/</span><span aria-current="page">Process</span></nav>
+  <p class="eyebrow">04 · Iteration &amp; process</p>
+  <h1 class="display">Process</h1>
+  <p class="lede">How a brief for a generative identity became six city posters: two directions I left behind, a set of rules for each city, a first pass that worked but looked cheap, and the redraw that made it print-ready. Every sketch mentioned here runs on this site.</p>
+</header>
+
+<div class="wrap timeline">
+  <section class="step">
+    <div class="step-head"><span class="index-no">01</span><h2>The brief</h2><p>ARGD 4190 final</p></div>
+    <div class="step-body prose">
+      <p>Design a brand identity generated with p5.js, print it as an 11 × 17 poster, and present the idea, the process with links to the sketches, and mockups. Credit every open-source source.</p>
+      <p>My own bar on top of that: simple, and finished to a professional standard, something I would actually hang on a wall or sell.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">02</span><h2>Two directions I left behind</h2><p>Explorations</p></div>
+    <div class="step-body">
+      <div class="two-up">
+        <div class="prose">
+          <p><strong>Still.</strong> A flow field where the title is the only calm area. Strong, but too close to my earlier sketch <em>Undercurrent</em>, which already used a flow field.</p>
+          <p><strong>Open Windows.</strong> One generated building whose lit windows spell OPEN. It got me to architecture, and to a window grammar in code, but the cartoon night scene felt corny.</p>
+          <p><strong>What carried over:</strong> generating architecture from rules, flat colour, a fixed layout, and the seed as an edition number.</p>
+          <p><a class="text-link" href="../sketch/explorations/open-windows/index.html">Run the Open Windows sketch →</a></p>
+        </div>
+        <figure><img src="open-windows-poster.jpg" width="1100" height="1700" loading="lazy" class="poster-shadow" alt="The Open Windows exploration poster: a generated building at night whose lit windows spell OPEN." style="max-width:360px"><figcaption>Exploration: Open Windows.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">03</span><h2>Six grammars</h2><p>One rule set per city</p></div>
+    <div class="step-body">
+      <p class="prose">Each city became a set of rules: how wide its houses are, how many floors, what the roofs, windows and street look like. Houses are laid edge to edge at random widths from the city’s range, then the row is scaled to fit the frame exactly. Every colour comes from the city’s five-swatch palette.</p>
+      <div class="table-scroll"><table class="grammar"><thead><tr><th>City</th><th>Houses</th><th>Roof</th><th>Windows</th><th>Street</th></tr></thead><tbody><tr><td>Charleston</td><td>3–4 floors, 2–3 bays, pastel stucco</td><td>Flat, stepped or curved parapet, dentil cornice</td><td>6-over-6 sash, louvered shutters, fanlight doors, iron balconies</td><td>Brick walk, granite curb, palmetto, gas lamps</td></tr><tr><td>Amsterdam</td><td>Narrow, 4–5 floors, brick</td><td>Step, neck, bell or spout gable, hoist beam</td><td>Wide white sash grids</td><td>Canal with reflections, bikes on the quay</td></tr><tr><td>Lisbon</td><td>3–4 floors, azulejo tile or ochre plaster</td><td>Terracotta eaves</td><td>Tall French windows, stone surrounds, iron balconies</td><td>Calçada wave pavement, the 28 tram</td></tr><tr><td>Paris</td><td>Haussmann blocks, 5 floors + mansard</td><td>Zinc mansard, dormers, chimney pots</td><td>Regular bays, continuous balconies on floors 2 and 5</td><td>Shopfronts, awnings, café terrace</td></tr><tr><td>Havana</td><td>2–3 floors over an arcade</td><td>Parapet with white cornice</td><td>Arched louvered doors, stained-glass fans</td><td>Portales, a ’50s car</td></tr><tr><td>Jaipur</td><td>3–4 floors, terracotta pink</td><td>Crenellations, chhatri domes</td><td>Cusped arches, jali lattice, jharokhas</td><td>Sandstone, bazaar awnings, a rickshaw</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">04</span><h2>First pass</h2><p>The system works</p></div>
+    <div class="step-body">
+      <figure><img src="first-pass.jpg" width="3000" height="2100" loading="lazy" alt="The first run of all six city grammars, flat and simple."><figcaption>The first full run of all six grammars.</figcaption></figure>
+      <ol class="fixlist">
+        <li><span>Havana’s sun-faded patches spilled off the buildings into the sky.</span></li>
+        <li><span>Jaipur’s jali lattice leaked across whole walls.</span></li>
+        <li><span>Lisbon’s tiles read as dots, not azulejos.</span></li>
+        <li><span>Arches stayed square: p5’s <code>rect()</code> takes corner radii as separate numbers, not an array, so they were silently ignored.</span></li>
+      </ol>
+      <p class="callout"><strong>Fixes:</strong> clip paths for the patches and the lattice, a real tile motif (corner circles and a four-petal flower on a 20-unit grid), and proper radii.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">05</span><h2>Version 1 looked cheap</h2><p>Critique and redraw</p></div>
+    <div class="step-body">
+      <div class="prose"><p>Version 1 was a working system, but next to real prints it looked like clip art: flat shapes, no light, no depth, nothing happening on the street. I kept the layout, palettes and seeds and redrew every city to a higher bar.</p>
+      <ul>
+        <li><strong>Light and depth.</strong> One light from the sun’s side, so sills, cornices, shutters and iron all cast shadows.</li>
+        <li><strong>Materials.</strong> Glass that reflects and has curtains, plaster texture, brick, zinc, tile.</li>
+        <li><strong>A landmark in the haze.</strong> St. Michael’s, the Westerkerk, São Jorge castle, the Eiffel Tower, the Capitolio, Nahargarh.</li>
+        <li><strong>Street life.</strong> A palmetto, canal bikes, the 28 tram, a café terrace, a ’50s car, a rickshaw.</li>
+      </ul>
+      <p><a class="text-link" href="../sketch/explorations/v1-flat/index.html">Run version 1 →</a> &nbsp; <a class="text-link" href="../sketch/index.html">Run the final →</a></p></div>
+      <div class="compare" data-compare>
+        <img src="charleston-v1-flat.jpg" width="1200" height="1260" alt="Version 1 of the Charleston street: flat pastel houses.">
+        <div class="compare-after"><img src="charleston-v2-final.jpg" width="1200" height="1260" alt="The final Charleston street, with light, shadow and street life."></div>
+        <span class="compare-label compare-label--before">Version 1</span><span class="compare-label compare-label--after">Final</span>
+        <span class="compare-handle" aria-hidden="true">⇆</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare version 1 and the final street">
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">06</span><h2>One file draws everything</h2><p>Sketch → print</p></div>
+    <div class="step-body prose">
+      <p>The final <code>sketch.js</code> draws the whole poster, type and all, not just the street. The same file runs the live sketch, the posters on this site and the shop, and the print files: press <kbd>P</kbd> and it renders the poster at 3300 × 5100 px, 11 × 17 in at 300 dpi.</p>
+      <p>For the series, <code>tools/render-prints.js</code> renders all six from the sketch and <code>tools/make-pdfs.py</code> turns them into the trim-size PDFs and the 13 × 19 sheet with bleed and crop marks. The 4:5 videos use the sketch’s build animation, frame by frame.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="index-no">07</span><h2>Printing</h2><p>Epson inkjet</p></div>
+    <div class="step-body prose">
+      <p>Printed on matte paper at 100 % with “fit to page” off. The poster has a paper-coloured background, so on 11 × 17 paper the printer’s margin leaves a thin white edge. For a clean edge, print the 13 × 19 sheet version and trim on the crop marks.</p>
+      <p><a class="text-link" href="../poster/FACADES_01_Charleston_11x17.pdf">11 × 17 PDF →</a> &nbsp; <a class="text-link" href="../poster/FACADES_01_Charleston_13x19-sheet_cropmarks.pdf">13 × 19 sheet with crop marks →</a></p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h2>Six cities and the colours they are built from.</h2></div>
+    <div><h3>The project</h3><ul class="clean" style="list-style:none;padding:0">
+      <li><a href="../sketch/index.html">Live p5.js sketch</a></li>
+      <li><a href="../poster/FACADES_01_Charleston_11x17.pdf">Poster, 11 × 17 PDF</a></li>
+      <li><a href="../presentation/index.html">Presentation</a></li>
+      <li><a href="../process/index.html">Process</a></li>
+      <li><a href="../index.html#credits">Credits &amp; sources</a></li></ul></div>
+    <div><h3>Shop</h3><ul style="list-style:none;padding:0">
+      <li><a href="../shop/index.html">All six prints</a></li>
+      <li><a href="../shop/info.html">Shipping &amp; returns</a></li>
+      <li><a href="../shop/info.html#printing">Paper &amp; printing</a></li></ul></div>
+    <div><h3>Dylan Riegert</h3><ul style="list-style:none;padding:0">
+      <li><a href="https://driegs17-alt.github.io/Dylan_Riegert/" rel="noopener">Portfolio</a></li>
+      <li><a href="https://www.instagram.com/dylan.riegertt/" rel="noopener">Instagram</a></li>
+      <li><a href="https://github.com/driegs17-alt/final_project" rel="noopener">Code on GitHub</a></li></ul></div>
+  </div>
+  <div class="footer-meta"><p>© 2026 Dylan Riegert · ARGD 4190 · Final project · University of Georgia</p><p>Drawn with <a href="https://p5js.org">p5.js</a>. Set in Instrument Serif and Inter.</p></div>
+</footer>
+<div class="cart-scrim" data-cart-close hidden></div>
+<aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true" tabindex="-1">
+  <header class="cart-head"><h2>Your cart</h2><button class="cart-close" type="button" data-cart-close aria-label="Close cart">Close</button></header>
+  <div class="cart-body">
+    <ul class="cart-lines" data-cart-lines></ul>
+    <div class="cart-empty" data-cart-empty><p>Nothing here yet.</p><a class="text-link" href="../shop/index.html">Browse the prints →</a></div>
+  </div>
+  <footer class="cart-foot" data-cart-foot>
+    <p class="cart-subtotal"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></p>
+    <p class="cart-note">Shipping and tax are calculated at checkout.</p>
+    <button class="button button--full" type="button" data-cart-checkout>Check out</button>
+    <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
+  </footer>
+</aside>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/cart.js" defer></script>
+</body>
+</html>

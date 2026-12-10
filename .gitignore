@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+poster/print-files/*.png
+presentation/slides/*.png
+__pycache__/
+
+# downloaded zip of this project, not part of the site
+FACADES_final_project.zip

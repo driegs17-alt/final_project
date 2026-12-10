@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+node_modules/
+# Full-resolution print files never go in this public repo
+*_300dpi.*
+facades_print_masters/

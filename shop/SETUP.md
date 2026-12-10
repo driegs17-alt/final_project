@@ -28,6 +28,43 @@ Your site (GitHub Pages)  →  Shopify checkout (payment, tax, shipping)
 
 ---
 
+## Fastest launch: Stripe Payment Links (no monthly fee)
+
+The site is set to `"checkout_provider": "stripe"` in `data/site.json`. Stripe charges
+about 2.9% + 30¢ per sale and nothing per month, so you can sell this week.
+
+1. Sign up at stripe.com, verify your identity and add your bank account.
+2. Settings → Tax: turn on Stripe Tax if you want sales tax collected (Georgia
+   requires it once you're registered; ask about the threshold).
+3. Products → **Add product** for each of the seven items: the six prints ($38)
+   and *The complete series* ($190). Upload the poster image from
+   `assets/img/posters/`.
+4. For each product: **Create payment link** →
+   - Turn on **Collect customers' addresses** (shipping, US + any countries you ship to).
+   - Add a shipping rate (e.g. $8 US, rolled in a tube).
+   - Turn on **Let customers adjust quantity** (1–10).
+   - After payment → **Don't show confirmation page** → redirect to
+     `https://driegs17-alt.github.io/final_project/shop/index.html?order=complete`
+     (this empties the cart).
+5. Paste each link (`https://buy.stripe.com/...`) into that print's
+   `stripe_link` in `data/site.json` (the set goes in `bundle.variants`).
+6. Set `"status": "live"`, add your `contact_email`, run `python3 tools/build.py`,
+   commit and push.
+7. Make one real $38 test purchase with your own card, then refund it in Stripe.
+
+**Fulfilment.** Each Stripe order emails you the address. Either print it
+yourself on the Epson (see the printing notes in the README; sleeve and ship in a
+2" tube) or place the order by hand in Prodigi/Printful using the 300 dpi files
+in `argd4190/poster/print-files/`. Move to Shopify (below) once orders are
+regular and you want automatic print-on-demand.
+
+**Mixed carts.** Stripe links sell one product each. A cart with one print goes
+straight to checkout; a cart with several shows a Pay button per print.
+
+---
+
+## Shopify route (automatic print-on-demand)
+
 ## 1. Decide three things first (10 min)
 
 - **Price.** The site says $38 per 11 × 17 print. Change it in

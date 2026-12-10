@@ -34,7 +34,8 @@
       return l && typeof l.key === "string" && typeof l.title === "string" && typeof l.variant === "string" &&
         SAFE_PATH.test(l.url) && SAFE_PATH.test(l.image) && isFinite(l.price) && l.price > 0;
     }).map(function (l) {
-      return { key: l.key, shopifyId: /^\d*$/.test(String(l.shopifyId || "")) ? String(l.shopifyId || "") : "",
+      return { key: l.key, stripeLink: /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\/[\w\-\/?=&]+$/.test(String(l.stripeLink || "")) ? String(l.stripeLink) : "",
+               shopifyId: /^\d*$/.test(String(l.shopifyId || "")) ? String(l.shopifyId || "") : "",
                title: l.title.slice(0, 80), variant: l.variant.slice(0, 120), price: Number(l.price),
                qty: Math.min(Math.max(parseInt(l.qty, 10) || 1, 1), 10), image: l.image, url: l.url };
     }).slice(0, 20);
@@ -125,7 +126,7 @@
       var id = d.key;
       var existing = lines.filter(function (l) { return l.key === id; })[0];
       if (existing) existing.qty = Math.min(20, existing.qty + 1);
-      else lines.push({ key: id, shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: 1 });
+      else lines.push({ key: id, stripeLink: d.stripeLink || "", shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: 1 });
       save(lines); render();
       var msg = form.querySelector("[data-added]");
       if (msg) msg.textContent = "Added to your cart.";
@@ -142,8 +143,26 @@
     statusEl.classList.toggle("is-error", !!isError);
   }
 
+  // Stripe Payment Links: one link per print. A single print goes straight to
+  // Stripe (quantity is adjustable there); a mixed cart gets a Pay button per print.
+  function stripeCheckout() {
+    var missing = lines.filter(function (l) { return !l.stripeLink; });
+    if (missing.length) { setStatus("Sorry, " + missing[0].title + " can’t be bought online yet. " + contact(), true); return; }
+    if (lines.length === 1) {
+      setStatus("Taking you to secure checkout…");
+      window.location.href = lines[0].stripeLink;
+      return;
+    }
+    statusEl.classList.remove("is-error");
+    statusEl.innerHTML = "<span>Stripe checks out one print at a time. Pay for each below (set the quantity on the next screen):</span>" +
+      lines.map(function (l) {
+        return '<a class="button button--full button--ghost" href="' + escapeHtml(l.stripeLink) + '">Pay for ' + escapeHtml(l.title) + " × " + l.qty + " →</a>";
+      }).join("");
+  }
+
   function checkout() {
     if (!lines.length) return;
+    if (SHOP.status === "live" && SHOP.provider === "stripe") { stripeCheckout(); return; }
     if (SHOP.status !== "live" || !SHOP.domain || !SHOP.token) {
       setStatus("The shop opens soon. Checkout isn’t switched on yet, so nothing has been charged.");
       return;

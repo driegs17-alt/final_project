@@ -525,3 +525,28 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
     .buy-bar { display: flex; }
     .product-stage { padding: 32px 36px 56px; }
 }
+
+/* ---- bundle: the complete series ---- */
+.bundle-banner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(56px, 7vw, 96px); padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--paper-2); text-decoration: none; color: inherit; }
+.bundle-stack { display: flex; justify-content: center; }
+.bundle-stack img { width: 22%; margin-left: -6%; box-shadow: var(--shadow-print); transition: transform 600ms var(--ease); }
+.bundle-stack img:first-child { margin-left: 0; }
+.bundle-stack img:nth-child(odd) { transform: translateY(10px); }
+.bundle-banner:hover .bundle-stack img { transform: translateY(-6px); }
+.bundle-price { margin: 18px 0 14px; display: flex; gap: 12px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.bundle-price strong { font-size: 1.6rem; }
+.bundle-price s { color: var(--muted); }
+.bundle-price span { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--ink); color: var(--paper); }
+.set-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+.set-grid a { display: grid; place-items: center; padding: 12% 10%; border-radius: 4px; background: var(--sky); }
+.set-grid img { box-shadow: var(--shadow-print); }
+.set-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line, rgba(27,26,21,.14)); }
+.set-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line, rgba(27,26,21,.14)); }
+.set-list a { text-decoration: none; }
+.set-list a span { color: var(--muted); font-size: .85rem; margin-right: 8px; }
+.cart-status a.button { margin-top: 10px; }
+@media (max-width: 760px) {
+  .bundle-banner { grid-template-columns: 1fr; }
+  .set-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.button--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }

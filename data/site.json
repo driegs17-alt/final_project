@@ -3,6 +3,8 @@
     "_readme": "Shop settings. After editing, run: python3 tools/build.py. See shop/SETUP.md.",
     "status": "preview",
     "_status": "preview = cart works, checkout says 'opening soon' · live = checkout goes to Shopify (needs domain + token + variant ids) · closed = no buy buttons",
+    "checkout_provider": "stripe",
+    "_checkout_provider": "stripe = each variant's stripe_link (Stripe Payment Link, no monthly fee) · shopify = Storefront API cart (needs domain + token + variant ids)",
     "currency": "USD",
     "shopify_domain": "",
     "storefront_token": "",
@@ -50,7 +52,8 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -90,7 +93,8 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -130,7 +134,8 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -170,7 +175,8 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -210,7 +216,8 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     },
@@ -250,9 +257,23 @@
         {
           "title": "11 × 17 in · Unframed",
           "price": 38,
-          "shopify_variant_id": ""
+          "shopify_variant_id": "",
+          "stripe_link": ""
         }
       ]
     }
-  ]
+  ],
+  "bundle": {
+    "slug": "set",
+    "name": "The complete series",
+    "note": "All six streets, Charleston to Jaipur, printed together and shipped in one tube.",
+    "variants": [
+      {
+        "title": "Six 11 × 17 in prints · Unframed",
+        "price": 190,
+        "shopify_variant_id": "",
+        "stripe_link": ""
+      }
+    ]
+  }
 }

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://driegs17-alt.github.io/final_project/assets/img/in-use/mockup-wall.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F0E5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2A3MfFZUegx2gt6ylC0o281tHNIwpBu9k6ibUiAKznA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://*.myshopify.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-otJi88Fw2HO2U2pNBOFRrSFkLkmHBplA8DvTcBMaGQk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://*.myshopify.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://driegs17-alt.github.io/final_project/shop/">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>document.documentElement.classList.add("js"); window.ROOT = "../"; window.SHOP = {"status": "preview", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt"};</script>
+<script>document.documentElement.classList.add("js"); window.ROOT = "../"; window.SHOP = {"status": "preview", "provider": "stripe", "domain": "", "token": "", "apiVersion": "2026-10", "currency": "USD", "email": "", "instagram": "dylan.riegertt"};</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
     <li><strong>Archival matte paper</strong><span>Rich, flat colour, no glare</span></li>
     <li><strong>11 × 17 in</strong><span>Fits a standard frame</span></li>
     <li><strong>Printed to order</strong><span>Made when you buy it</span></li>
-    <li><strong>Secure checkout</strong><span>Card, Apple Pay, Shop Pay</span></li>
+    <li><strong>Secure checkout</strong><span>Card, Apple Pay, Google Pay via Stripe</span></li>
   </ul>
   <section id="prints" aria-label="Prints"><div class="print-grid"><a class="print-card reveal" href="../shop/charleston.html" style="--sky: #F1E6D2;">
   <div class="print-card-media"><span class="print-no">No. 01</span>
@@ -78,6 +78,13 @@
   <div class="print-card-text"><h3>Jaipur</h3><span class="price">$38</span>
     <p>No. 06 · 26.9124° N, 75.7873° E</p><span class="dots" aria-hidden="true"><i style="--c: #D9826C;"></i><i style="--c: #F7EFE4;"></i><i style="--c: #F2A33A;"></i><i style="--c: #E7B27F;"></i><i style="--c: #B95A4C;"></i></span></div>
 </a></div></section>
+  <a class="bundle-banner reveal" href="../shop/set.html">
+    <div class="bundle-stack" aria-hidden="true"><img src="../assets/img/posters/charleston-thumb.jpg" width="550" height="850" alt="" loading="lazy"><img src="../assets/img/posters/amsterdam-thumb.jpg" width="550" height="850" alt="" loading="lazy"><img src="../assets/img/posters/lisbon-thumb.jpg" width="550" height="850" alt="" loading="lazy"><img src="../assets/img/posters/paris-thumb.jpg" width="550" height="850" alt="" loading="lazy"><img src="../assets/img/posters/havana-thumb.jpg" width="550" height="850" alt="" loading="lazy"><img src="../assets/img/posters/jaipur-thumb.jpg" width="550" height="850" alt="" loading="lazy"></div>
+    <div><p class="eyebrow">Nos. 01–06</p><h2 class="h-lg">The complete series</h2>
+      <p class="lede" style="margin-top:10px">All six streets, Charleston to Jaipur, printed together and shipped in one tube.</p>
+      <p class="bundle-price"><strong>$190</strong> <s>$228</s> <span>Save $38</span></p>
+      <span class="text-link">See the set →</span></div>
+  </a>
   <figure class="section reveal" style="padding-bottom:0">
     <img src="../assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="All six FAÇADES posters framed in a row on a wall." style="border-radius:var(--radius)">
     <figcaption>The full series, Charleston to Jaipur. Frames not included.</figcaption>

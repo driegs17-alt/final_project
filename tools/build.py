@@ -82,7 +82,7 @@ def page(r, *, title, body, nav="", desc=SITE_DESC, image="assets/img/posters/ch
         for key, label, href in NAV)
     cart_btn = ('<li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">'
                 'Cart <span class="cart-count" data-cart-count>0</span></button></li>') if SHOP["status"] != "closed" else ""
-    shop_js = {"status": SHOP["status"], "domain": SHOP["shopify_domain"], "token": SHOP["storefront_token"],
+    shop_js = {"status": SHOP["status"], "provider": SHOP.get("checkout_provider", "shopify"), "domain": SHOP["shopify_domain"], "token": SHOP["storefront_token"],
                "apiVersion": SHOP["api_version"], "currency": SHOP["currency"], "email": SHOP["contact_email"],
                "instagram": SHOP["instagram"]}
     config = (f'document.documentElement.classList.add("js"); window.ROOT = "{r}"; '
@@ -643,9 +643,10 @@ def shop_index():
     <li><strong>Archival matte paper</strong><span>Rich, flat colour, no glare</span></li>
     <li><strong>11 × 17 in</strong><span>Fits a standard frame</span></li>
     <li><strong>Printed to order</strong><span>Made when you buy it</span></li>
-    <li><strong>Secure checkout</strong><span>Card, Apple Pay, Shop Pay</span></li>
+    <li><strong>Secure checkout</strong><span>{"Card, Apple Pay, Google Pay via Stripe" if SHOP.get("checkout_provider") == "stripe" else "Card, Apple Pay, Shop Pay"}</span></li>
   </ul>
   <section id="prints" aria-label="Prints"><div class="print-grid">{cards}</div></section>
+  {bundle_banner(r)}
   <figure class="section reveal" style="padding-bottom:0">
     <img src="../assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="All six FAÇADES posters framed in a row on a wall." style="border-radius:var(--radius)">
     <figcaption>The full series, Charleston to Jaipur. Frames not included.</figcaption>
@@ -660,6 +661,65 @@ def shop_index():
 """
     write("shop/index.html", page(r, title="Shop", body=body, nav="shop", image="assets/img/in-use/mockup-wall.jpg", path="shop/",
                                  desc="Shop FAÇADES: six generative city posters, Charleston to Jaipur, printed to order on archival matte paper, 11 × 17 in."))
+
+
+def bundle_banner(r):
+    b = DATA.get("bundle")
+    if not b or SHOP["status"] == "closed":
+        return ""
+    save = sum(price(p) for p in PRINTS) - b["variants"][0]["price"]
+    return f"""<a class="bundle-banner reveal" href="{r}shop/{b['slug']}.html">
+    <div class="bundle-stack" aria-hidden="true">{"".join(f'<img src="{r}assets/img/posters/{p["city"]}-thumb.jpg" width="550" height="850" alt="" loading="lazy">' for p in PRINTS)}</div>
+    <div><p class="eyebrow">Nos. 01–06</p><h2 class="h-lg">{E(b['name'])}</h2>
+      <p class="lede" style="margin-top:10px">{E(b['note'])}</p>
+      <p class="bundle-price"><strong>${b['variants'][0]['price']}</strong> <s>${sum(price(p) for p in PRINTS)}</s> <span>Save ${save}</span></p>
+      <span class="text-link">See the set →</span></div>
+  </a>"""
+
+
+def bundle_page():
+    b = DATA.get("bundle")
+    if not b:
+        return
+    r = "../"
+    v0 = b["variants"][0]
+    full = sum(price(p) for p in PRINTS)
+    if SHOP["status"] == "closed":
+        buy = '<p class="product-price">Coming soon</p>'
+    else:
+        buy = f"""<form class="product-buy" data-add-to-cart>
+        <p class="product-price">${v0['price']} <s class="muted" style="font-size:1rem;font-weight:400">${full}</s> <span class="muted" style="font-size:.9rem;font-weight:400">· {E(v0['title'])}</span></p>
+        <input type="radio" name="variant" value="0" checked hidden data-key="{b['slug']}-0" data-shopify-id="{E(v0['shopify_variant_id'])}" data-stripe-link="{E(v0.get('stripe_link', ''))}" data-title="{E(b['name'])}" data-variant="FAÇADES Nos. 01–06 · {E(v0['title'])}" data-price="{v0['price']}" data-image="assets/img/posters/charleston-thumb.jpg" data-url="shop/{b['slug']}.html">
+        <button class="button button--full" type="submit" style="margin-top:16px">Add the set to cart</button>
+        <p class="added-msg" data-added role="status" aria-live="polite"></p>
+      </form>"""
+    rows = "".join(f'<li><a href="{p["city"]}.html"><span>No. {p["number"]}</span> {p["name"]}</a><span class="dots" aria-hidden="true">{dots(p)}</span></li>' for p in PRINTS)
+    body = f"""
+<div class="wrap" style="padding-top:clamp(20px,3vw,40px)">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">{E(b['name'])}</span></nav>
+  <div class="product">
+    <div class="product-gallery">
+      <img src="../assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" alt="All six FAÇADES posters framed in a row on a wall." style="border-radius:var(--radius)">
+      <div class="set-grid">{"".join(f'<a href="{p["city"]}.html" style="--sky:{p["sky"]}"><img src="../assets/img/posters/{p["city"]}-thumb.jpg" width="550" height="850" loading="lazy" alt="No. {p["number"]} {p["name"]}"></a>' for p in PRINTS)}</div>
+    </div>
+    <div class="product-info">
+      <div><p class="eyebrow">FAÇADES · Nos. 01–06</p><h1>{E(b['name'])}</h1><p class="product-coords">Six cities, one system</p></div>
+      <p class="product-note">{E(b['note'])} Save ${full - v0['price']} on buying them one by one.</p>
+      {buy}
+      <ul class="set-list">{rows}</ul>
+      <dl class="product-specs">
+        <div><dt>Paper</dt><dd>Archival matte fine-art paper, pigment inks</dd></div>
+        <div><dt>Size</dt><dd>Six prints, each 11 × 17 in (27.9 × 43.2 cm), unframed</dd></div>
+        <div><dt>Made</dt><dd>Printed to order as a matched set</dd></div>
+        <div><dt>Shipping</dt><dd>Rolled together in one tube. <a href="info.html">Shipping &amp; returns</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "FAÇADES — " + b['name'], "image": SHOP['pages'] + "assets/img/in-use/mockup-wall.jpg", "description": b['note'], "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/InStock" if SHOP['status'] == 'live' else "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
+"""
+    write(f"shop/{b['slug']}.html", page(r, title=b['name'], body=body, nav="shop", path=f"shop/{b['slug']}.html",
+                                        image="assets/img/in-use/mockup-wall.jpg", desc=b['note']))
 
 
 def faq():
@@ -686,7 +746,7 @@ def product(p, i):
     else:
         radios = "".join(
             f'<input type="radio" name="variant" id="v-{k}" value="{k}"{" checked" if k == 0 else ""} hidden '
-            f'data-key="{p["city"]}-{k}" data-shopify-id="{E(v["shopify_variant_id"])}" data-title="{p["name"]}" '
+            f'data-key="{p["city"]}-{k}" data-shopify-id="{E(v["shopify_variant_id"])}" data-stripe-link="{E(v.get("stripe_link", ""))}" data-title="{p["name"]}" '
             f'data-variant="FAÇADES No. {p["number"]} · {E(v["title"])}" data-price="{v["price"]}" '
             f'data-image="assets/img/posters/{p["city"]}-thumb.jpg" data-url="shop/{p["city"]}.html">'
             for k, v in enumerate(p["variants"]))
@@ -734,7 +794,7 @@ def product(p, i):
   </section>
 </div>
 {'' if SHOP['status'] == 'closed' else f'<div class="buy-bar" data-buy-bar><span><strong>{p["name"]}</strong> · ${v0["price"]}</span><button class="button" type="button" data-buy-bar-add>Add to cart</button></div>'}
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/InStock" if SHOP["status"] == "live" else "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
 """
     write(f"shop/{p['city']}.html", page(r, title=f"No. {p['number']} {p['name']} print", body=body, nav="shop", sketch=True, path=f"shop/{p['city']}.html",
                                         image=f"assets/img/posters/{p['city']}.jpg",
@@ -883,7 +943,7 @@ def meta_files():
         "icons": [{"src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
         ensure_ascii=False, indent=2) + "\n")
-    pages = (["", "sketch/", "shop/", "shop/info.html"] + [f"shop/{p['city']}.html" for p in PRINTS]
+    pages = (["", "sketch/", "shop/", "shop/info.html"] + [f"shop/{p['city']}.html" for p in PRINTS] + ["shop/set.html"]
              + ["argd4190/", "argd4190/process/", "argd4190/presentation/",
                 "legal/privacy.html", "legal/terms.html", "legal/cookies.html"])
     urls = "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in pages)
@@ -901,6 +961,7 @@ if __name__ == "__main__":
     shop_index()
     for i, p in enumerate(PRINTS):
         product(p, i)
+    bundle_page()
     shop_info()
     legal_pages()
     not_found()

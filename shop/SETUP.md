@@ -44,8 +44,8 @@ about 2.9% + 30¢ per sale and nothing per month, so you can sell this week.
    - Add a shipping rate (e.g. $8 US, rolled in a tube).
    - Turn on **Let customers adjust quantity** (1–10).
    - After payment → **Don't show confirmation page** → redirect to
-     `https://driegs17-alt.github.io/final_project/shop/index.html?order=complete`
-     (this empties the cart).
+     `https://driegs17-alt.github.io/final_project/shop/thanks.html`
+     (the thank-you page; it also empties the cart).
 5. Paste each link (`https://buy.stripe.com/...`) into that print's
    `stripe_link` in `data/site.json` (the set goes in `bundle.variants`).
 6. Set `"status": "live"`, add your `contact_email`, run `python3 tools/build.py`,

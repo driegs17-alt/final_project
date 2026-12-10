@@ -566,8 +566,24 @@ body { background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.35
 .print-card-text .annata { grid-column: 1 / -1; font: italic 400 .95rem/1 var(--serif); color: var(--vino); }
 .seed-note { border: 1px solid var(--vino); outline: 1px solid var(--vino); outline-offset: -5px; text-align: center; padding: 22px; }
 .seed-note strong { color: var(--vino); }
-.shop-hero .display::after { content: "Stamperia · Annate 1275–1853"; display: block; margin-top: 34px; font: 600 .72rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--olive); }
 .signature { display: flex; align-items: center; gap: 14px; margin-top: clamp(48px, 6vw, 80px); color: var(--muted); font-size: .85rem; }
 .signature::before, .signature::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .signature strong { font: italic 400 1.5rem/1 var(--serif); color: var(--ink); }
 .bundle-banner { border: 1px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -8px; }
+
+/* ---- shop functionality ---- */
+.stage-poster img[data-showcase-img] { transition: opacity 180ms ease; }
+a.stage { text-decoration: none; }
+.buy-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 16px; }
+.qty--lg { margin: 0; height: 50px; }
+.qty--lg button { width: 40px; height: 48px; font-size: 1.1rem; }
+.qty--lg input { width: 34px; border: 0; background: none; text-align: center; font: inherit; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.qty--lg input::-webkit-outer-spin-button, .qty--lg input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.product-thumbs button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; }
+.product-thumbs button:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+.viewer { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 4vmin; background: rgba(27, 26, 21, .88); cursor: zoom-out; }
+.viewer[hidden] { display: none; }
+.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.viewer-close { position: absolute; top: 16px; right: 16px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--paper); font-weight: 500; }
+.cart-legal { margin-top: 10px; font-size: .75rem; color: var(--muted); }
+.cart-legal a { color: inherit; }

@@ -27,7 +27,7 @@
   <div class="site-nav">
     <a class="wordmark" href="../index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Stamperia · Dylan Riegert</span></a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main"><ul class="nav-links"><li><a href="../shop/index.html" aria-current=page>Prints</a></li><li><a href="../index.html#series">Series</a></li><li><a href="../sketch/index.html">Live sketch</a></li><li><a href="../index.html#about">About</a></li><li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">Cart <span class="cart-count" data-cart-count>0</span></button></li></ul></nav>
+    <nav id="nav" aria-label="Main"><ul class="nav-links"><li><a href="../shop/index.html" aria-current=page>Prints</a></li><li><a href="../index.html#series">Series</a></li><li><a href="../index.html#about">About</a></li><li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">Cart <span class="cart-count" data-cart-count>0</span></button></li></ul></nav>
   </div>
 </header>
 <main id="main">
@@ -45,7 +45,9 @@
       <form class="product-buy" data-add-to-cart>
         <p class="product-price">$190 <s class="muted" style="font-size:1rem;font-weight:400">$228</s> <span class="muted" style="font-size:.9rem;font-weight:400">· Six 11 × 17 in prints · Unframed</span></p>
         <input type="radio" name="variant" value="0" checked hidden data-key="set-0" data-shopify-id="" data-stripe-link="" data-title="The complete series" data-variant="FAÇADES Nos. 01–06 · Six 11 × 17 in prints · Unframed" data-price="190" data-image="assets/img/posters/charleston-thumb.jpg" data-url="shop/set.html">
-        <button class="button button--full" type="submit" style="margin-top:16px">Add the set to cart</button>
+        <div class="buy-row"><div class="qty qty--lg" role="group" aria-label="Quantity"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input name="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button class="button button--full" type="submit">Add the set to cart</button></div>
+        <button class="button button--full button--ghost" type="button" data-buy-now style="margin-top:10px">Buy it now</button>
         <p class="added-msg" data-added role="status" aria-live="polite"></p>
       </form>
       <ul class="set-list"><li><a href="charleston.html"><span>No. 01</span> Charleston</a><span class="dots" aria-hidden="true"><i style="--c: #E9AFA3;"></i><i style="--c: #F2D58E;"></i><i style="--c: #A9C7D8;"></i><i style="--c: #B9CDB0;"></i><i style="--c: #22352D;"></i></span></li><li><a href="amsterdam.html"><span>No. 02</span> Amsterdam</a><span class="dots" aria-hidden="true"><i style="--c: #3E5A4E;"></i><i style="--c: #6B3F2E;"></i><i style="--c: #24211F;"></i><i style="--c: #9AA19B;"></i><i style="--c: #F2EEE4;"></i></span></li><li><a href="lisbon.html"><span>No. 03</span> Lisbon</a><span class="dots" aria-hidden="true"><i style="--c: #2D5AA5;"></i><i style="--c: #F2EEE5;"></i><i style="--c: #E2A93B;"></i><i style="--c: #C25E3A;"></i><i style="--c: #7DB0B2;"></i></span></li><li><a href="paris.html"><span>No. 04</span> Paris</a><span class="dots" aria-hidden="true"><i style="--c: #E4D7BF;"></i><i style="--c: #8E9BA5;"></i><i style="--c: #232527;"></i><i style="--c: #5E6E74;"></i><i style="--c: #9E2F2B;"></i></span></li><li><a href="havana.html"><span>No. 05</span> Havana</a><span class="dots" aria-hidden="true"><i style="--c: #3FA7A0;"></i><i style="--c: #EC8467;"></i><i style="--c: #EFC04C;"></i><i style="--c: #E58FA2;"></i><i style="--c: #F4EDE0;"></i></span></li><li><a href="jaipur.html"><span>No. 06</span> Jaipur</a><span class="dots" aria-hidden="true"><i style="--c: #D9826C;"></i><i style="--c: #F7EFE4;"></i><i style="--c: #F2A33A;"></i><i style="--c: #E7B27F;"></i><i style="--c: #B95A4C;"></i></span></li></ul>
@@ -68,20 +70,19 @@
       <li><a href="../shop/index.html">All six prints</a></li>
       <li><a href="../shop/info.html">Shipping &amp; returns</a></li>
       <li><a href="../shop/info.html#printing">Paper &amp; printing</a></li>
-      <li><a href="../sketch/index.html">Live sketch</a></li></ul></div>
-    <div><h3>Class project</h3><ul style="list-style:none;padding:0">
-      <li><a href="../argd4190/index.html">ARGD 4190 overview</a></li>
-      <li><a href="../argd4190/process/index.html">Process</a></li>
-      <li><a href="../argd4190/presentation/index.html">Presentation</a></li>
-      <li><a href="../argd4190/index.html#credits">Credits &amp; sources</a></li></ul></div>
+      <li><a href="../shop/set.html">The complete series</a></li></ul></div>
+    <div><h3>The series</h3><ul style="list-style:none;padding:0">
+      <li><a href="../index.html#about">About Façades</a></li>
+      <li><a href="../index.html#series">Six cities</a></li>
+      <li><a href="../index.html#in-use">On the wall</a></li></ul></div>
     <div><h3>Dylan Riegert</h3><ul style="list-style:none;padding:0">
       <li><a href="https://driegs17-alt.github.io/Dylan_Riegert/" rel="noopener noreferrer">Portfolio</a></li>
       <li><a href="https://www.instagram.com/dylan.riegertt/" rel="noopener noreferrer">Instagram</a></li>
-      <li><a href="https://github.com/driegs17-alt/final_project" rel="noopener noreferrer">Code on GitHub</a></li></ul></div>
+      </ul></div>
   </div>
   <div class="footer-meta"><p>© 2026 Dylan Riegert. All rights reserved.</p>
-    <ul class="legal-links"><li><a href="../legal/privacy.html">Privacy</a></li><li><a href="../legal/terms.html">Terms</a></li><li><a href="../legal/cookies.html">Cookies</a></li><li><a href="../shop/info.html#returns">Returns</a></li></ul>
-    <p>Drawn with <a href="https://p5js.org" rel="noopener noreferrer">p5.js</a>. Set in Instrument Serif and Inter.</p></div>
+    <ul class="legal-links"><li><a href="../legal/terms.html">Terms of sale</a></li><li><a href="../shop/info.html">Shipping &amp; returns</a></li><li><a href="../legal/privacy.html">Privacy</a></li><li><a href="../legal/cookies.html">Cookies</a></li><li><a href="../legal/accessibility.html">Accessibility</a></li><li><a href="../legal/notice.html">Legal notice</a></li></ul>
+    <p>Set in Instrument Serif and Inter.</p></div>
 </footer>
 <div class="cart-scrim" data-cart-close hidden></div>
 <aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true" tabindex="-1">
@@ -94,10 +95,12 @@
     <p class="cart-subtotal"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></p>
     <p class="cart-note">Shipping and tax are calculated at checkout.</p>
     <button class="button button--full" type="button" data-cart-checkout>Check out</button>
+    <p class="cart-legal">By checking out you agree to the <a href="../legal/terms.html">terms of sale</a> and the <a href="../shop/info.html">shipping &amp; returns policy</a>. Prints are made to order.</p>
     <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
   </footer>
 </aside>
 <script src="../assets/js/site.js" defer></script>
+
 <script src="../assets/js/cart.js" defer></script>
 </body>
 </html>

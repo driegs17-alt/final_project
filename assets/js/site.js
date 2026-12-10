@@ -1,6 +1,6 @@
-// FAÇADES site behaviour. The live posters are drawn by sketch/sketch.js (p5.js),
-// which fires "facades:start" and "facades:drawn" on #facades; this file wires
-// the buttons around it, plus the header, scroll reveals, sliders and the loupe.
+// FAÇADES site behaviour: header, scroll reveals, the home showcase, product views,
+// the loupe, the buy bar and the cookie notice. The class-project sketch page keeps
+// its own controls in argd4190/.
 
 // ---- header: solid once scrolled, hides while scrolling down, menu on phones
 (function () {
@@ -54,72 +54,45 @@ document.querySelectorAll("[data-compare]").forEach(function (el) {
   input.addEventListener("input", set); set();
 });
 
-// ---- the live poster and its controls
+// ---- home: preview each print in the showcase
 (function () {
   "use strict";
-  var host = document.getElementById("facades");
-  if (!host) return;
-  var F = function () { return window.Facades; };
-  var skyTargets = document.querySelectorAll("[data-sky]");
-  var cityButtons = document.querySelectorAll("[data-city-button]");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function set(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
-  function update(e) {
-    var d = e.detail;
-    host.classList.add("is-ready");
-    host.classList.toggle("is-field", d.view === "field");
-    skyTargets.forEach(function (el) { el.style.setProperty("--sky", d.sky); });
-    cityButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cityButton === d.city)); });
-    set("[data-readout-name]", d.name);
-    set("[data-readout-no]", "No. " + d.no + " / 06");
-    set("[data-readout-seed]", d.seed + (d.seed === d.posterSeed ? " (the poster’s)" : ""));
-    set("[data-readout-coords]", d.coords);
-    set("[data-readout-view]", d.view === "field" ? "Street only" : "Full poster");
-    var seedInput = document.querySelector("[data-seed-form] input");
-    if (seedInput && document.activeElement !== seedInput) seedInput.value = d.seed;
-    // keep the URL shareable on the sketch page
-    if (host.dataset.url !== undefined && history.replaceState) {
-      history.replaceState(null, "", "?city=" + d.city + (d.seed !== d.posterSeed ? "&seed=" + d.seed : "") + (d.view === "field" ? "&view=field" : ""));
-    }
-  }
-  host.addEventListener("facades:start", update);
-  host.addEventListener("facades:drawn", update);
-
-  // Hero: cycle through the six cities while it's on screen, until someone takes over.
-  var timer = null, i = 0, ORDER = ["charleston", "amsterdam", "lisbon", "paris", "havana", "jaipur"];
-  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-  if (host.dataset.cycle !== undefined && !reduced && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && !host.dataset.stopped) {
-          if (!timer) timer = setInterval(function () { if (!F()) return; i = (i + 1) % 6; F().city(ORDER[i], 2800); }, 6400);
-        } else stopAuto();
-      });
-    }).observe(host);
-  }
-  function takeOver() { host.dataset.stopped = "1"; stopAuto(); }
-
-  document.addEventListener("click", function (e) {
-    if (!F()) return;
-    var b;
-    if ((b = e.target.closest("[data-city-button]"))) { takeOver(); F().city(b.dataset.cityButton, 2600); }
-    else if (e.target.closest("[data-new-street]")) { takeOver(); F().shuffle(2200); }
-    else if (e.target.closest("[data-own-seed]")) { takeOver(); F().seed(F().state().posterSeed, 2600); }
-    else if (e.target.closest("[data-build]")) { takeOver(); F().build(3200); }
-    else if (e.target.closest("[data-view-toggle]")) { F().view(F().state().view === "poster" ? "field" : "poster"); }
-    else if ((b = e.target.closest("[data-print]"))) {
-      var label = b.textContent; b.disabled = true; b.textContent = "Rendering 3300 × 5100…";
-      setTimeout(function () { F().print(); b.disabled = false; b.textContent = label; }, 60);
-    }
+  var stage = document.querySelector("[data-showcase]");
+  if (!stage) return;
+  var img = stage.querySelector("[data-showcase-img]"), name = document.querySelector("[data-showcase-name]"), link = document.querySelector("[data-showcase-link]");
+  var tabs = document.querySelectorAll("[data-show]");
+  tabs.forEach(function (t) { var pre = new Image(); pre.src = t.dataset.img; });   // preload
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-pressed", String(o === t)); });
+      img.style.opacity = 0;
+      setTimeout(function () {
+        img.src = t.dataset.img; img.alt = "FAÇADES No. " + t.dataset.no + ", " + t.dataset.name + " print";
+        stage.style.setProperty("--sky", t.dataset.sky);
+        stage.href = link.href = "shop/" + t.dataset.show + ".html";
+        stage.setAttribute("aria-label", "Shop the " + t.dataset.name + " print");
+        name.textContent = "No. " + t.dataset.no + " · " + t.dataset.name;
+        img.style.opacity = 1;
+      }, 180);
+    });
   });
-  host.addEventListener("click", takeOver);
-  var form = document.querySelector("[data-seed-form]");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var n = parseInt(form.querySelector("input").value, 10);
-    if (!isNaN(n) && F()) { takeOver(); F().seed(Math.max(0, Math.min(99999, n)), 2400); }
+})();
+
+// ---- product pages: other views open full size
+(function () {
+  "use strict";
+  var viewer = document.querySelector("[data-viewer]");
+  if (!viewer) return;
+  var vImg = viewer.querySelector("img"), last = null;
+  function close() { viewer.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+  document.querySelectorAll("[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      last = b; vImg.src = b.dataset.view; vImg.alt = b.getAttribute("aria-label") || "";
+      viewer.hidden = false; document.body.style.overflow = "hidden"; viewer.querySelector("[data-viewer-close]").focus();
+    });
   });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target.closest("[data-viewer-close]")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !viewer.hidden) close(); });
 })();
 
 // ---- product pages: loupe over the print, replay, buy bar

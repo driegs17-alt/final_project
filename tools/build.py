@@ -24,8 +24,8 @@ E = html.escape
 COURSE = "ARGD 4190 · Final project"
 AUTHOR = "Dylan Riegert"
 TERM = "Fall 2026"
-SITE_DESC = ("FAÇADES: a generative brand identity in p5.js. One sketch draws a street for six cities, "
-             "Charleston, Amsterdam, Lisbon, Paris, Havana and Jaipur, as a series of 11 × 17 posters.")
+SITE_DESC = ("FAÇADES by Dylan Riegert: six city prints, Charleston, Amsterdam, Lisbon, Paris, Havana and Jaipur. "
+             "Archival matte, 11 × 17 in, printed to order.")
 
 
 def write(rel, text):
@@ -48,13 +48,13 @@ def dots(p):
 
 NAV = [("shop", "Prints", "shop/index.html"),
        ("series", "Series", "index.html#series"),
-       ("sketch", "Live sketch", "sketch/index.html"),
        ("about", "About", "index.html#about")]
 
 # The class project lives in argd4190/, off the main site. Its pages get this bar.
 COURSE_NAV = [("overview", "Overview", "argd4190/index.html"),
               ("process", "Process", "argd4190/process/index.html"),
               ("presentation", "Presentation", "argd4190/presentation/index.html"),
+              ("sketch", "Sketch", "argd4190/sketch/index.html"),
               ("poster", "Poster PDF", "argd4190/poster/FACADES_01_Charleston_11x17.pdf")]
 
 
@@ -80,6 +80,10 @@ def page(r, *, title, body, nav="", desc=SITE_DESC, image="assets/img/posters/ch
     links = "".join(
         f'<li><a href="{r}{href}"{" aria-current=page" if key == nav else ""}>{label}</a></li>'
         for key, label, href in NAV)
+    if course:
+        cart = False
+        links = f'<li><a href="{SHOP["pages"]}shop/index.html" rel="noopener">The shop ↗</a></li>'
+    home = "argd4190/index.html" if course else "index.html"
     cart_btn = ('<li><button class="cart-toggle" type="button" data-cart-open aria-controls="cart" aria-expanded="false">'
                 'Cart <span class="cart-count" data-cart-count>0</span></button></li>') if SHOP["status"] != "closed" else ""
     shop_js = {"status": SHOP["status"], "provider": SHOP.get("checkout_provider", "shopify"), "domain": SHOP["shopify_domain"], "token": SHOP["storefront_token"],
@@ -118,25 +122,31 @@ def page(r, *, title, body, nav="", desc=SITE_DESC, image="assets/img/posters/ch
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script>{config}</script>
 {head_extra}</head>
-<body>
+<body{' data-order-complete' if path == 'shop/thanks.html' else ''}>
 <a class="skip-link" href="#main">Skip to content</a>
 {strip}<header class="site-header" data-header>
   <div class="site-nav">
-    <a class="wordmark" href="{r}index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Stamperia · Dylan Riegert</span></a>
+    <a class="wordmark" href="{r}{home}" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Stamperia · Dylan Riegert</span></a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main"><ul class="nav-links">{links}{cart_btn}</ul></nav>
+    <nav id="nav" aria-label="Main"><ul class="nav-links">{links}{"" if course else cart_btn}</ul></nav>
   </div>
 </header>
 <main id="main">
 {body}
 </main>
-{footer(r)}
+{course_footer() if course else footer(r)}
 {cart_drawer(r) if cart and SHOP["status"] != "closed" else ""}
 {sketch_tags}<script src="{r}assets/js/site.js" defer></script>
+{f'<script src="{r}assets/js/sketch-controls.js" defer></script>' if sketch else ""}
 {'<script src="' + r + 'assets/js/cart.js" defer></script>' if cart and SHOP["status"] != "closed" else ""}
 {extra}</body>
 </html>
 """
+
+
+def course_footer():
+    return f"""<footer class="site-footer"><div class="footer-meta"><p>© 2026 {AUTHOR}. {COURSE}, University of Georgia, {TERM}.</p>
+    <p>Drawn with <a href="https://p5js.org" rel="noopener noreferrer">p5.js</a>. Set in Instrument Serif and Inter.</p></div></footer>"""
 
 
 def footer(r):
@@ -148,20 +158,19 @@ def footer(r):
       <li><a href="{r}shop/index.html">All six prints</a></li>
       <li><a href="{r}shop/info.html">Shipping &amp; returns</a></li>
       <li><a href="{r}shop/info.html#printing">Paper &amp; printing</a></li>
-      <li><a href="{r}sketch/index.html">Live sketch</a></li></ul></div>
-    <div><h3>Class project</h3><ul style="list-style:none;padding:0">
-      <li><a href="{r}argd4190/index.html">ARGD 4190 overview</a></li>
-      <li><a href="{r}argd4190/process/index.html">Process</a></li>
-      <li><a href="{r}argd4190/presentation/index.html">Presentation</a></li>
-      <li><a href="{r}argd4190/index.html#credits">Credits &amp; sources</a></li></ul></div>
+      <li><a href="{r}shop/set.html">The complete series</a></li></ul></div>
+    <div><h3>The series</h3><ul style="list-style:none;padding:0">
+      <li><a href="{r}index.html#about">About Façades</a></li>
+      <li><a href="{r}index.html#series">Six cities</a></li>
+      <li><a href="{r}index.html#in-use">On the wall</a></li></ul></div>
     <div><h3>{AUTHOR}</h3><ul style="list-style:none;padding:0">
       <li><a href="{SHOP['portfolio']}" rel="noopener noreferrer">Portfolio</a></li>
       <li><a href="https://www.instagram.com/{SHOP['instagram']}/" rel="noopener noreferrer">Instagram</a></li>
-      {contact}<li><a href="{SHOP['repo']}" rel="noopener noreferrer">Code on GitHub</a></li></ul></div>
+      {contact}</ul></div>
   </div>
   <div class="footer-meta"><p>© 2026 {AUTHOR}. All rights reserved.</p>
-    <ul class="legal-links"><li><a href="{r}legal/privacy.html">Privacy</a></li><li><a href="{r}legal/terms.html">Terms</a></li><li><a href="{r}legal/cookies.html">Cookies</a></li><li><a href="{r}shop/info.html#returns">Returns</a></li></ul>
-    <p>Drawn with <a href="https://p5js.org" rel="noopener noreferrer">p5.js</a>. Set in Instrument Serif and Inter.</p></div>
+    <ul class="legal-links"><li><a href="{r}legal/terms.html">Terms of sale</a></li><li><a href="{r}shop/info.html">Shipping &amp; returns</a></li><li><a href="{r}legal/privacy.html">Privacy</a></li><li><a href="{r}legal/cookies.html">Cookies</a></li><li><a href="{r}legal/accessibility.html">Accessibility</a></li><li><a href="{r}legal/notice.html">Legal notice</a></li></ul>
+    <p>Set in Instrument Serif and Inter.</p></div>
 </footer>"""
 
 
@@ -177,6 +186,7 @@ def cart_drawer(r):
     <p class="cart-subtotal"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></p>
     <p class="cart-note">Shipping and tax are calculated at checkout.</p>
     <button class="button button--full" type="button" data-cart-checkout>Check out</button>
+    <p class="cart-legal">By checking out you agree to the <a href="{r}legal/terms.html">terms of sale</a> and the <a href="{r}shop/info.html">shipping &amp; returns policy</a>. Prints are made to order.</p>
     <p class="cart-status" data-cart-status role="status" aria-live="polite"></p>
   </footer>
 </aside>"""
@@ -188,7 +198,7 @@ def print_card(p, r):
   <div class="print-card-media"><span class="print-no">No. {p['number']}</span>
     <img src="{r}assets/img/posters/{p['city']}-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. {p['number']}, {p['name']} poster"></div>
   <div class="print-card-text"><h3>{p['name']}</h3><span class="price">{price_txt}</span>
-    <p>No. {p['number']} · {p['coords']}</p><span class="annata">Annata {p['seed']}</span><span class="dots" aria-hidden="true">{dots(p)}</span></div>
+    <p>No. {p['number']} · {p['coords']}</p><span class="dots" aria-hidden="true">{dots(p)}</span></div>
 </a>"""
 
 
@@ -220,128 +230,70 @@ def credits_block(r):
 def landing():
     r = ""
     char = PRINTS[0]
-    tabs = "".join(f'<button type="button" data-city-button="{p["city"]}" aria-pressed="{str(i == 0).lower()}">{p["name"]}</button>'
+    tabs = "".join(f'<button type="button" data-show="{p["city"]}" data-img="assets/img/posters/{p["city"]}.jpg" data-sky="{p["sky"]}" '
+                   f'data-name="{p["name"]}" data-no="{p["number"]}" aria-pressed="{str(i == 0).lower()}">{p["name"]}</button>'
                    for i, p in enumerate(PRINTS))
     cards = "".join(print_card(p, r) for p in PRINTS)
-    fan = "".join(f'<a href="shop/{p["city"]}.html" aria-label="{p["name"]} print"><img src="assets/img/posters/{p["city"]}-thumb.jpg" width="550" height="850" loading="lazy" alt=""></a>' for p in PRINTS)
     body = f"""
 <section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Series 01 · Generative city posters</p>
+      <p class="eyebrow">Stamperia Façades · Series 01</p>
       <h1 class="display" id="hero-title">Façades</h1>
       <p class="hero-sub">Six cities and the colours they are built from.</p>
-      <p class="lede">One p5.js system draws a street for Charleston, Amsterdam, Lisbon, Paris, Havana and Jaipur. The layout never changes. Each city brings its own architecture and five colours taken from the place, and every street is generated from a seed: a year in the city’s history.</p>
+      <p class="lede">Charleston, Amsterdam, Lisbon, Paris, Havana and Jaipur, each drawn as a single street with its own architecture, landmarks and five colours taken from the place. Archival matte prints, 11 × 17 in, designed and printed by {AUTHOR}.</p>
       <div class="button-row">
         <a class="button" href="shop/index.html">Shop the prints</a>
-        <a class="button button--ghost" href="sketch/index.html">Open the live sketch</a>
+        <a class="button button--ghost" href="shop/set.html">The complete series</a>
       </div>
       <dl class="hero-facts">
         <div><dt>Edition</dt><dd>Six cities</dd></div>
         <div><dt>Print</dt><dd>11 × 17 in, archival matte</dd></div>
-        <div><dt>Drawn with</dt><dd>p5.js, by {AUTHOR}</dd></div>
+        <div><dt>From</dt><dd>${price(char)}</dd></div>
       </dl>
     </div>
     <div>
-      <div class="stage" data-sky style="--sky: {char['sky']};">
-        <div class="stage-poster">
-          <img src="assets/img/posters/charleston.jpg" width="1100" height="1700" alt="FAÇADES No. 01, Charleston: a generated street of Rainbow Row houses with the city’s five-colour palette.">
-          <div class="sketch-host" id="facades" data-city="charleston" data-animate="load" data-duration="3400" data-cycle data-click aria-label="Live poster: click for a new street"></div>
-        </div>
-      </div>
-      <div class="stage-caption"><span>Drawn live by <code>sketch.js</code>. <button type="button" data-new-street>Click for a new street ↻</button></span><span class="muted" data-readout-no>No. 01 / 06</span></div>
-      <div class="city-tabs" style="margin-top:14px" role="group" aria-label="Choose a city">{tabs}</div>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" id="about" aria-labelledby="idea-title" style="padding-top:0">
-  <div class="idea">
-    <div class="reveal">
-      <span class="index-no">01 · The idea</span>
-      <h2 class="big-quote" id="idea-title">Every city has a face. You can tell where you are from <em>a single street.</em></h2>
-    </div>
-    <div class="prose reveal">
-      <p>Charleston’s shutters, Amsterdam’s gables, Lisbon’s tiles. FAÇADES is a poster series and identity built on that idea. One p5.js system draws a street for each city. The layout, the type and the structure never change. What changes is the city’s <strong>grammar</strong>, how its houses are built, and its <strong>palette</strong>, five colours taken from the place and named after it.</p>
-      <ul class="principles">
-        <li><b>01</b><span>One system and one layout, so six posters read as one identity.</span></li>
-        <li><b>02</b><span>Each city gets its own architecture and colour, so every poster has its own personality.</span></li>
-        <li><b>03</b><span>Every street is generated. The seed is a year from the city’s history, so the poster’s street only exists in that city.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="system-title" style="padding-top:0">
-  <div class="anatomy">
-    <div class="anatomy-poster reveal">
-      <img src="assets/img/posters/charleston.jpg" width="1100" height="1700" loading="lazy" alt="The Charleston poster, with its five parts numbered.">
-      <span class="pin" style="left:0;top:3.6%">1</span>
-      <span class="pin" style="left:0;top:10%">2</span>
-      <span class="pin" style="left:0;top:48%">3</span>
-      <span class="pin" style="left:0;top:82.5%">4</span>
-      <span class="pin" style="left:0;top:96.4%">5</span>
-    </div>
-    <div class="reveal">
-      <span class="index-no">02 · The identity system</span>
-      <h2 class="h-lg" id="system-title">One format, five parts</h2>
-      <ol class="anatomy-list" style="margin-top:28px">
-        <li><div><strong>Header</strong><p>Series name, number out of six and GPS coordinates. Data as the city’s address.</p></div></li>
-        <li><div><strong>City name</strong><p>Instrument Serif Italic, as large as the name allows. The one expressive type moment.</p></div></li>
-        <li><div><strong>The street</strong><p>Generated from the city’s grammar, with one light source, real materials, a landmark in the haze and street life in front.</p></div></li>
-        <li><div><strong>Palette strip</strong><p>Five swatches named after the landscape, Rainbow Row coral to Hawa Mahal rose, with hex values. The key to the image.</p></div></li>
-        <li><div><strong>Colophon</strong><p>The seed and why. Charleston is seed 1670, the year it was founded.</p></div></li>
-      </ol>
-      <div class="specimen">
-        <div><b style="font:italic 400 2.6rem/1 var(--serif)">Aa</b><span>Instrument Serif Italic</span></div>
-        <div><b style="font:500 2.2rem/1.15 var(--sans)">Aa</b><span>Inter</span></div>
-        <div><b style="height:2.6rem;margin-bottom:8px;background:var(--paper);border:1px solid var(--line)"></b><span>Paper #F4F0E5</span></div>
-      </div>
+      <a class="stage" data-showcase href="shop/{char['city']}.html" style="--sky: {char['sky']};" aria-label="Shop the {char['name']} print">
+        <div class="stage-poster"><img data-showcase-img src="assets/img/posters/{char['city']}.jpg" width="1100" height="1700" alt="FAÇADES No. 01, Charleston print"></div>
+      </a>
+      <div class="stage-caption"><span data-showcase-name>No. 01 · Charleston</span><a class="text-link" data-showcase-link href="shop/{char['city']}.html">View the print →</a></div>
+      <div class="city-tabs" style="margin-top:14px" role="group" aria-label="Preview a print">{tabs}</div>
     </div>
   </div>
 </section>
 
 <section class="section wrap" id="series" aria-labelledby="series-title" style="padding-top:0">
   <div class="section-head reveal">
-    <div><span class="index-no">03 · The series</span><h2 class="h-xl" id="series-title">Six cities</h2></div>
-    <p class="lede">Each one is a print in the shop and a city in the sketch. Click through for the full poster, the palette and the seed.</p>
+    <div><h2 class="h-xl" id="series-title">The series</h2></div>
+    <p class="lede">Six numbered prints. Each one is a city you can tell from a single street.</p>
   </div>
   <div class="print-grid">{cards}</div>
+  {bundle_banner(r)}
 </section>
 
-<section class="section wrap" id="in-use" aria-labelledby="mockups-title" style="padding-top:0">
-  <div class="section-head reveal">
-    <div><span class="index-no">04 · In use</span><h2 class="h-xl" id="mockups-title">On the wall and beyond</h2></div>
-    <p class="lede">The series framed on a wall, a canvas tote, a postcard set, and posters that build themselves for social. Every image is made from the real print files.</p>
-  </div>
-  <div class="mockups">
-    <figure class="is-wide reveal"><img src="assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="The six FAÇADES posters framed in a row on a gallery wall."><figcaption>The series, six cities on one wall.</figcaption></figure>
-    <figure class="reveal"><img src="assets/img/in-use/mockup-tote.jpg" width="1920" height="1080" loading="lazy" alt="A natural canvas tote printed with the Charleston street."><figcaption>Canvas tote, one city per bag.</figcaption></figure>
-    <figure class="reveal"><img src="assets/img/in-use/mockup-cards.jpg" width="1920" height="1080" loading="lazy" alt="A set of six FAÇADES postcards with a dark green sleeve."><figcaption>Postcard set with sleeve.</figcaption></figure>
-    <figure class="is-third reveal"><video src="assets/video/FACADES_series_reel_4x5.mp4" poster="assets/img/posters/paris.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Reel: each poster building itself, city after city."></video><figcaption>Series reel, 4:5 for Instagram.</figcaption></figure>
-    <figure class="is-third reveal"><video src="assets/video/FACADES_03_lisbon_4x5.mp4" poster="assets/img/posters/lisbon.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Lisbon poster building itself."></video><figcaption>No. 03 Lisbon builds itself.</figcaption></figure>
-    <figure class="is-third reveal"><video src="assets/video/FACADES_05_havana_4x5.mp4" poster="assets/img/posters/havana.jpg" muted loop playsinline autoplay preload="metadata" aria-label="The Havana poster building itself."></video><figcaption>No. 05 Havana builds itself.</figcaption></figure>
-  </div>
-</section>
-
-<section class="wrap" aria-labelledby="band-title">
-  <div class="band reveal">
-    <div>
-      <p class="eyebrow">The shop</p>
-      <h2 class="display" id="band-title">Take a street home.</h2>
-      <p>Every poster in the series is available as an archival matte print, 11 × 17 in, printed to order. ${price(char)} each.</p>
-      <ul class="band-perks"><li>Archival matte paper</li><li>Fits a standard frame</li><li>Printed to order</li></ul>
-      <div class="button-row" style="margin-top:28px"><a class="button" href="shop/index.html">Shop the prints</a><a class="button button--ghost" href="shop/info.html">Shipping &amp; returns</a></div>
+<section class="section wrap" id="about" aria-labelledby="about-title" style="padding-top:0">
+  <figure class="reveal" style="margin:0"><img src="assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="The six FAÇADES posters framed in a row on a wall." style="border-radius:var(--radius)"><figcaption>The full series on one wall. Frames not included.</figcaption></figure>
+  <div class="idea" style="margin-top:clamp(40px,5vw,72px)">
+    <div class="reveal"><h2 class="big-quote" id="about-title">Every city has a face. You can tell where you are from <em>a single street.</em></h2></div>
+    <div class="prose reveal">
+      <p>Charleston’s shutters, Amsterdam’s gables, Lisbon’s tiles. Each print in the series shares one layout and one typeface, so the six hang together as a set, while every city brings its own buildings, a local landmark in the haze and a palette of five colours named after the place.</p>
+      <ul class="principles">
+        <li><b>01</b><span>Archival matte fine-art paper and pigment inks.</span></li>
+        <li><b>02</b><span>Printed to order, rolled and shipped in a sturdy tube.</span></li>
+        <li><b>03</b><span>Signed with the DR chop mark of {AUTHOR}.</span></li>
+      </ul>
     </div>
-    <div class="fan">{fan}</div>
   </div>
 </section>
 
-<section class="wrap origin" aria-label="Where the series began">
-  <p>FAÇADES began as a final project for ARGD 4190, Generative Design, at the University of Georgia. <a class="text-link" href="argd4190/index.html">See the class project →</a></p>
+<section class="section wrap" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="idea">
+    <div><h2 class="h-lg" id="faq-title">Before you buy</h2><p class="lede" style="margin-top:18px">Shipping, returns, framing and paper. <a class="text-link" href="shop/info.html">Everything is on the info page →</a></p></div>
+    {faq()}
+  </div>
 </section>
 """
-    write("index.html", page(r, title="", body=body, nav="", sketch=True, path=""))
+    write("index.html", page(r, title="", body=body, nav="", path=""))
 
 
 # ---------------------------------------------------------------- class project (argd4190/)
@@ -362,7 +314,7 @@ def course_page():
     <p class="lede">A p5.js generative brand identity, an 11 × 17 print poster, and a presentation of the idea, the process and the mockups. Every file below opens straight from this site or the repository.</p>
   </div>
   <div class="deliverables">
-    <a class="deliverable reveal" href="../sketch/index.html">
+    <a class="deliverable reveal" href="sketch/index.html">
       <div class="deliverable-media" style="--tint:#DCDDD6"><img src="../assets/img/posters/amsterdam-detail.jpg" alt="" loading="lazy"></div>
       <div class="deliverable-body"><p class="eyebrow"><span>01 · Code</span><span>p5.js</span></p><h3>The live sketch</h3>
         <p>One sketch, six cities. Switch city, roll a new street, watch it build, and export a 300 dpi print file.</p>
@@ -440,13 +392,13 @@ def course_page():
 # ---------------------------------------------------------------- sketch page
 
 def sketch_page():
-    r = "../"
+    r = "../../"
     cities = "".join(
         f'<button type="button" data-city-button="{p["city"]}" aria-pressed="{str(i == 0).lower()}"><i style="--c:{p["palette"][0]["hex"]}"></i>{p["name"]}<kbd>{i + 1}</kbd></button>'
         for i, p in enumerate(PRINTS))
     body = f"""
 <div class="wrap" style="padding-top:clamp(20px,3vw,40px)">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">FAÇADES</a><span aria-hidden="true">/</span><span aria-current="page">Live sketch</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ARGD 4190</a><span aria-hidden="true">/</span><span aria-current="page">Sketch</span></nav>
   <div class="lab">
     <div class="lab-stage" data-sky style="--sky:{PRINTS[0]['sky']}">
       <div class="sketch-host" id="facades" data-url data-keys data-click data-animate="load" data-duration="3400" aria-label="The FAÇADES sketch. Click for a new street."></div>
@@ -475,15 +427,15 @@ def sketch_page():
         <div class="keys"><kbd>1</kbd><span>to <kbd>6</kbd> switch city</span><kbd>N</kbd><span>new street (or click the poster)</span><kbd>R</kbd><span>back to the poster’s own seed</span><kbd>B</kbd><span>watch it build</span><kbd>V</kbd><span>poster or street only</span><kbd>P</kbd><span>save the 300 dpi print</span><kbd>S</kbd><span>save what’s on screen</span></div>
       </div>
       <div class="lab-links">
-        <a class="text-link" href="sketch.js">Read sketch.js →</a>
+        <a class="text-link" href="../../sketch/sketch.js">Read sketch.js →</a>
         <a class="text-link" href="{SHOP['repo']}/blob/main/sketch/sketch.js" rel="noopener noreferrer">sketch.js on GitHub →</a>
-        <a class="text-link" href="../argd4190/process/index.html">How it was made →</a>
+        <a class="text-link" href="../process/index.html">How it was made →</a>
       </div>
     </aside>
   </div>
 </div>
 """
-    write("sketch/index.html", page(r, title="Live sketch", body=body, nav="sketch", sketch=True, path="sketch/",
+    write("argd4190/sketch/index.html", page(r, title="Sketch", body=body, course="sketch", sketch=True, path="argd4190/sketch/",
                                    desc="The FAÇADES p5.js sketch: one system, six cities. Switch city, roll a new street and export a 300 dpi print."))
 
 
@@ -566,7 +518,7 @@ def process_page():
         <li><strong>A landmark in the haze.</strong> St. Michael’s, the Westerkerk, São Jorge castle, the Eiffel Tower, the Capitolio, Nahargarh.</li>
         <li><strong>Street life.</strong> A palmetto, canal bikes, the 28 tram, a café terrace, a ’50s car, a rickshaw.</li>
       </ul>
-      <p><a class="text-link" href="../sketches/explorations/v1-flat/index.html">Run version 1 →</a> &nbsp; <a class="text-link" href="../../sketch/index.html">Run the final →</a></p></div>
+      <p><a class="text-link" href="../sketches/explorations/v1-flat/index.html">Run version 1 →</a> &nbsp; <a class="text-link" href="../sketch/index.html">Run the final →</a></p></div>
       <div class="compare" data-compare>
         <img src="charleston-v1-flat.jpg" width="1200" height="1260" alt="Version 1 of the Charleston street: flat pastel houses.">
         <div class="compare-after"><img src="charleston-v2-final.jpg" width="1200" height="1260" alt="The final Charleston street, with light, shadow and street life."></div>
@@ -634,7 +586,7 @@ def shop_index():
   <header class="shop-hero">
     <div><p class="eyebrow">Stamperia Façades · Series 01 · by Dylan Riegert</p><h1 class="display">Façades</h1></div>
     <div style="display:grid;gap:20px;justify-items:start">
-      <p class="lede" style="color:var(--ink)">Six cities and the colours they are built from. Each street is drawn by code from its city’s own rules, then printed to order on archival matte paper.</p>
+      <p class="lede" style="color:var(--ink)">Six cities and the colours they are built from. Each print is a single street with its own architecture and palette, printed to order on archival matte paper.</p>
       <p><a class="text-link" href="../index.html#about">About the series →</a></p>
     </div>
   </header>
@@ -661,7 +613,7 @@ def shop_index():
 </div>
 """
     write("shop/index.html", page(r, title="Shop", body=body, nav="shop", image="assets/img/in-use/mockup-wall.jpg", path="shop/",
-                                 desc="Shop FAÇADES: six generative city posters, Charleston to Jaipur, printed to order on archival matte paper, 11 × 17 in."))
+                                 desc="Shop FAÇADES: six city posters, Charleston to Jaipur, printed to order on archival matte paper, 11 × 17 in."))
 
 
 def bundle_banner(r):
@@ -691,7 +643,9 @@ def bundle_page():
         buy = f"""<form class="product-buy" data-add-to-cart>
         <p class="product-price">${v0['price']} <s class="muted" style="font-size:1rem;font-weight:400">${full}</s> <span class="muted" style="font-size:.9rem;font-weight:400">· {E(v0['title'])}</span></p>
         <input type="radio" name="variant" value="0" checked hidden data-key="{b['slug']}-0" data-shopify-id="{E(v0['shopify_variant_id'])}" data-stripe-link="{E(v0.get('stripe_link', ''))}" data-title="{E(b['name'])}" data-variant="FAÇADES Nos. 01–06 · {E(v0['title'])}" data-price="{v0['price']}" data-image="assets/img/posters/charleston-thumb.jpg" data-url="shop/{b['slug']}.html">
-        <button class="button button--full" type="submit" style="margin-top:16px">Add the set to cart</button>
+        <div class="buy-row"><div class="qty qty--lg" role="group" aria-label="Quantity"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input name="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button class="button button--full" type="submit">Add the set to cart</button></div>
+        <button class="button button--full button--ghost" type="button" data-buy-now style="margin-top:10px">Buy it now</button>
         <p class="added-msg" data-added role="status" aria-live="polite"></p>
       </form>"""
     rows = "".join(f'<li><a href="{p["city"]}.html"><span>No. {p["number"]}</span> {p["name"]}</a><span class="dots" aria-hidden="true">{dots(p)}</span></li>' for p in PRINTS)
@@ -723,6 +677,20 @@ def bundle_page():
                                         image="assets/img/in-use/mockup-wall.jpg", desc=b['note']))
 
 
+def thanks_page():
+    r = "../"
+    body = f"""
+<header class="page-head wrap" style="min-height:55vh">
+  <p class="eyebrow">Order received</p>
+  <h1 class="display">Grazie.</h1>
+  <p class="lede">Your order is in and a receipt is on its way to your inbox. Each print is made to order, then rolled and shipped in a tube, usually within 2–5 business days. You’ll get tracking by email when it ships.</p>
+  <p class="lede" style="margin-top:14px">Questions about your order? {contact_line(r)}.</p>
+  <div class="button-row" style="margin-top:28px"><a class="button" href="index.html">Back to the shop</a><a class="button button--ghost" href="info.html">Shipping &amp; returns</a></div>
+</header>"""
+    write("shop/thanks.html", page(r, title="Thank you", body=body, nav="shop", path="shop/thanks.html",
+                                   head_extra='<meta name="robots" content="noindex">\n'))
+
+
 def faq():
     ask = (f'email <a href="mailto:{E(SHOP["contact_email"])}">{E(SHOP["contact_email"])}</a>' if SHOP["contact_email"]
            else f'message me on <a href="https://www.instagram.com/{SHOP["instagram"]}/">Instagram</a>')
@@ -731,7 +699,7 @@ def faq():
         ("What paper do you use?", "Archival matte fine-art paper with pigment inks, chosen because it holds the flat poster colours without glare."),
         ("How long does it take?", "Each print is made to order, then ships rolled in a sturdy tube. Printing takes 2–5 business days, and shipping in the US usually 3–6 more."),
         ("Can I return a print?", "If a print arrives damaged, misprinted or wrong, send a photo within 30 days and I’ll replace it free or refund you. Because every print is made for you, I can’t take back prints that arrive in good shape."),
-        ("Can I get a different city or a custom street?", f"The series is six cities for now. For a custom seed, say your birth year as the street, {ask}."),
+        ("Do you do framing?", "Not yet. Prints ship unframed and rolled. Flatten them under a few books for a day, then frame in any 11 × 17 in frame, or a 16 × 20 in frame with a mat."),
     ]
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><div><p>{a}</p></div></details>" for q, a in items) + "</div>"
 
@@ -754,7 +722,9 @@ def product(p, i):
         buy = f"""<form class="product-buy" data-add-to-cart>
         <p class="product-price">${v0['price']} <span class="muted" style="font-size:.9rem;font-weight:400">· {E(v0['title'])}</span></p>
         {radios}
-        <button class="button button--full" type="submit" style="margin-top:16px">Add to cart</button>
+        <div class="buy-row"><div class="qty qty--lg" role="group" aria-label="Quantity"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input name="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-step="1" aria-label="Increase quantity">+</button></div>
+        <button class="button button--full" type="submit">Add to cart</button></div>
+        <button class="button button--full button--ghost" type="button" data-buy-now style="margin-top:10px">Buy it now</button>
         <p class="added-msg" data-added role="status" aria-live="polite"></p>
       </form>"""
     body = f"""
@@ -764,28 +734,29 @@ def product(p, i):
     <div class="product-gallery">
       <div class="product-stage">
         <div class="stage-poster" data-loupe="../assets/img/posters/{p['city']}-large.jpg">
-          <img src="../assets/img/posters/{p['city']}.jpg" width="1100" height="1700" alt="FAÇADES No. {p['number']}, {p['name']}: a generated street of {p['name']} under its own sun, with the city’s five-colour palette below.">
-          <div class="sketch-host" id="facades" data-city="{p['city']}" data-animate="load" data-duration="3400" aria-hidden="true"></div>
+          <img data-main src="../assets/img/posters/{p['city']}.jpg" width="1100" height="1700" alt="FAÇADES No. {p['number']}, {p['name']} print: a street of {p['name']} with the city’s five-colour palette below.">
         </div>
-        <p class="stage-actions"><button type="button" data-build>Watch it build again ↻</button><span class="loupe-hint">Hover to see the print up close</span></p>
+        <p class="stage-actions"><span></span><span class="loupe-hint">Hover to see the print up close</span></p>
       </div>
-      <div class="product-thumbs">
-        <img src="../assets/img/posters/{p['city']}-detail.jpg" width="1000" height="870" loading="lazy" alt="Close-up of the {p['name']} street on the print.">
-        <img src="../assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="The six FAÇADES posters framed on a wall." style="object-position:{i * 20}% 50%">
+      <div class="product-thumbs" role="group" aria-label="More views">
+        <button type="button" data-view="../assets/img/posters/{p['city']}-detail.jpg" aria-label="Close-up of the print"><img src="../assets/img/posters/{p['city']}-detail.jpg" width="1000" height="870" loading="lazy" alt=""></button>
+        <button type="button" data-view="../assets/img/in-use/mockup-wall.jpg" aria-label="The series framed on a wall"><img src="../assets/img/in-use/mockup-wall.jpg" width="1920" height="1080" loading="lazy" alt="" style="object-position:{i * 20}% 50%"></button>
       </div>
+      <div class="viewer" data-viewer hidden><button type="button" class="viewer-close" data-viewer-close aria-label="Close">Close</button><img alt=""></div>
     </div>
     <div class="product-info">
       <div><p class="eyebrow">FAÇADES · No. {p['number']} of 06</p><h1>{p['name']}</h1><p class="product-coords">{p['coords']}</p></div>
       <p class="product-note">{E(p['note'])}</p>
       {buy}
       <dl class="product-specs">
+        <div><dt>Landmarks</dt><dd>{E(p.get('landmarks', ''))}</dd></div>
         <div><dt>Paper</dt><dd>Archival matte fine-art paper, pigment inks</dd></div>
         <div><dt>Size</dt><dd>11 × 17 in (27.9 × 43.2 cm), unframed</dd></div>
         <div><dt>Made</dt><dd>Printed to order, so nothing goes to waste</dd></div>
         <div><dt>Shipping</dt><dd>Rolled in a tube. <a href="info.html">Shipping &amp; returns</a></dd></div>
       </dl>
       <ul class="chips" aria-label="Palette">{chips}</ul>
-      <div class="seed-note"><strong>Annata {p['seed']}</strong><p>Like a wine’s vintage year, every street has one. Its seed is {p['seed']}, {E(p['seed_note'])}, so this exact street only exists here. Each print carries the year on its seal and the DR chop mark of Dylan Riegert. <a href="../sketch/index.html?city={p['city']}">Open it in the sketch →</a></p></div>
+      <div class="seed-note"><strong>Signed in the plate</strong><p>Every print carries the Stamperia seal and the DR chop mark of {AUTHOR}.</p></div>
       <p class="muted" style="font-size:.86rem"><a href="{prev_p['city']}.html">← {prev_p['name']}</a> &nbsp;·&nbsp; <a href="{next_p['city']}.html">{next_p['name']} →</a></p>
     </div>
   </div>
@@ -795,11 +766,11 @@ def product(p, i):
   </section>
 </div>
 {'' if SHOP['status'] == 'closed' else f'<div class="buy-bar" data-buy-bar><span><strong>{p["name"]}</strong> · ${v0["price"]}</span><button class="button" type="button" data-buy-bar-add>Add to cart</button></div>'}
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/InStock" if SHOP["status"] == "live" else "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "Product", "name": f"FAÇADES No. {p['number']} — {p['name']}", "image": SHOP['pages'] + f"assets/img/posters/{p['city']}.jpg", "description": f"FAÇADES No. {p['number']}, {p['name']}. A city poster in five colours taken from the place. Archival matte print, 11 × 17 in.", "brand": {"@type": "Brand", "name": "FAÇADES"}, "offers": {"@type": "Offer", "price": str(v0['price']), "priceCurrency": SHOP['currency'], "availability": "https://schema.org/InStock" if SHOP["status"] == "live" else "https://schema.org/PreOrder"}}, ensure_ascii=False)}</script>
 """
-    write(f"shop/{p['city']}.html", page(r, title=f"No. {p['number']} {p['name']} print", body=body, nav="shop", sketch=True, path=f"shop/{p['city']}.html",
+    write(f"shop/{p['city']}.html", page(r, title=f"No. {p['number']} {p['name']} print", body=body, nav="shop", path=f"shop/{p['city']}.html",
                                         image=f"assets/img/posters/{p['city']}.jpg",
-                                        desc=f"FAÇADES No. {p['number']}, {p['name']}. A generative city poster in five colours taken from the place. Archival matte print, 11 × 17 in."))
+                                        desc=f"FAÇADES No. {p['number']}, {p['name']}. A city poster in five colours taken from the place. Archival matte print, 11 × 17 in."))
 
 
 def contact_line(r=""):
@@ -822,15 +793,17 @@ def shop_info():
       <p>Every print is made to order and ships rolled in a sturdy tube. Printing takes 2–5 business days. US shipping usually takes 3–6 more, and you’ll get a tracking link by email. International shipping is calculated at checkout. Any import duties or taxes charged by your country are paid on delivery.</p>
       <h2 class="h-md" style="margin:40px 0 16px" id="cancellations">Orders &amp; cancellations</h2>
       <p>You can cancel an order for a full refund within 24 hours of placing it, before it goes to print. After that it is already being made for you.</p>
+      <p>If your order can’t ship within the time stated here, I’ll email you with a new date and you can choose to wait or cancel for a full, prompt refund.</p>
+      <p>Please check your shipping address at checkout. If a parcel is returned because the address was wrong or incomplete, I’ll resend it once you cover the new postage.</p>
       <h2 class="h-md" style="margin:40px 0 16px" id="returns">Returns &amp; refunds</h2>
-      <p>If a print arrives damaged, misprinted or isn’t what you ordered, send a photo within 30 days of delivery and I’ll replace it free, or refund you if you prefer. You don’t need to send it back. If a parcel is lost in transit, I’ll reprint and resend it.</p>
+      <p>If a print arrives damaged, misprinted or isn’t what you ordered, send a photo within 30 days of delivery and I’ll replace it free, or refund you if you prefer. You don’t need to send it back. If a parcel is lost in transit, I’ll reprint and resend it. If tracking shows it was delivered but you can’t find it, tell me within 14 days and I’ll open a claim with the carrier and help you sort it out.</p>
       <p>Because every print is made for you, I can’t accept returns of prints that arrive in good shape. This doesn’t affect any rights you have under the consumer laws where you live. Refunds go back to the original payment method, usually within 5–10 business days.</p>
-      <p>To start a claim, {contact_line(r)} with your order number.</p>
+      <p>To start a claim, {contact_line(r)} with your order number. Please do this before disputing the charge with your bank; it is almost always faster.</p>
       <h2 class="h-md" style="margin:40px 0 16px" id="printing">Paper &amp; printing</h2>
-      <p>Archival matte fine-art paper with pigment inks. Each poster is rendered by the sketch at 300 dpi, so type and linework stay crisp at full size. Colours on screens vary, so the print can look slightly different from your display.</p>
+      <p>Archival matte fine-art paper with pigment inks. Each print is made from a 300 dpi master file, so type and linework stay crisp at full size. Colours on screens vary, so the print can look slightly different from your display.</p>
       <h2 class="h-md" style="margin:40px 0 16px">Framing</h2>
       <p>The prints are 11 × 17 in, a standard frame size. For a mat, use a 16 × 20 in frame with an 11 × 17 opening. Frames are not included.</p>
-      <p class="muted" style="margin-top:32px">See also the <a href="../legal/terms.html">terms of sale</a> and the <a href="../legal/privacy.html">privacy policy</a>.</p>
+      <p class="muted" style="margin-top:32px">Last updated {UPDATED}. This policy is part of the <a href="../legal/terms.html">terms of sale</a>. See also the <a href="../legal/privacy.html">privacy policy</a>.</p>
     </div>
     {faq()}
   </div>
@@ -843,7 +816,7 @@ def shop_info():
 # Plain-language templates. Dylan should review them, and ideally have them checked,
 # before the shop takes real orders. They are not legal advice.
 
-UPDATED = "December 10, 2026"
+UPDATED = "December 9, 2026"
 
 
 def legal_page(slug, title, lede, sections):
@@ -869,13 +842,16 @@ def legal_page(slug, title, lede, sections):
 </div>
 """
     write(f"legal/{slug}.html", page(r, title=title, body=body, path=f"legal/{slug}.html",
-                                    desc=f"{title} for FAÇADES, the generative city poster series by {AUTHOR}."))
+                                    desc=f"{title} for FAÇADES, a city poster series printed to order by {AUTHOR}."))
 
 
 def legal_pages():
     who = f"FAÇADES is a poster series designed and sold by {AUTHOR}, based in Georgia, USA (“I”, “me”)."
     contact = contact_line()
-    shopify_privacy = '<a href="https://www.shopify.com/legal/privacy" rel="noopener noreferrer">Shopify’s privacy policy</a>'
+    stripe = SHOP.get("checkout_provider") == "stripe"
+    PROV = "Stripe" if stripe else "Shopify"
+    shopify_privacy = ('<a href="https://stripe.com/privacy" rel="noopener noreferrer">Stripe’s privacy policy</a>' if stripe
+                       else '<a href="https://www.shopify.com/legal/privacy" rel="noopener noreferrer">Shopify’s privacy policy</a>')
     legal_page("privacy", "Privacy policy",
         "What this site collects, why, and what you can ask me to do with it. In short: browsing collects nothing, and orders collect only what’s needed to make and ship your print.",
         [("who", "Who I am", f"<p>{who} This policy covers this website and orders placed through it.</p>"),
@@ -884,34 +860,66 @@ def legal_pages():
           "<p>The site is hosted on GitHub Pages. Like any web host, GitHub may log technical data such as your IP address to keep the service secure. See "
           '<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub’s privacy statement</a>.</p>'),
          ("orders", "When you order",
-          f"<p>Checkout and payment are handled by Shopify. Your name, email, shipping address and payment details are collected there under {shopify_privacy}. I never see or store your card number.</p>"
+          f"<p>Checkout and payment are handled by {PROV}. Your name, email, shipping address and payment details are collected there under {shopify_privacy}. I never see or store your card number.</p>"
           "<p>I receive your order details so I can make and ship your print, and I share your name and shipping address with my print and shipping partners only for that purpose.</p>"),
+         ("processors", "Who else handles it",
+          f"<p>Only the services needed to run the shop: {PROV} (checkout, payment and fraud prevention), my print and fulfilment partner (to make and ship your print), the shipping carrier (to deliver it), my email provider (to answer you) and GitHub Pages (to host the site). Each handles your data under its own privacy policy and only for that job.</p>"),
+         ("basis", "Legal basis (EU, UK and similar laws)",
+          "<p>I use your order details because I need them to perform our contract, keep records because the law requires it, and answer messages because you asked me to. If you are outside the US, your information is processed in the United States.</p>"),
          ("use", "How I use your information",
           "<ul><li>To make, ship and support your order, including replacements and refunds.</li><li>To answer messages you send me.</li><li>To keep records I’m required to keep for tax and accounting.</li></ul>"
           "<p>I don’t sell your personal information, share it for advertising, or send marketing emails unless you sign up for them.</p>"),
          ("keeping", "How long I keep it", "<p>Order records are kept as long as tax and accounting rules require, usually up to seven years. Messages are deleted when they’re no longer needed.</p>"),
          ("rights", "Your choices and rights",
-          f"<p>You can ask what information I have about you, ask me to correct it, or ask me to delete it, unless I have to keep it by law. Depending on where you live, for example in California or the EU, you may have further rights, and I’ll honour them. To make a request, {contact}.</p>"),
-         ("security", "Security", "<p>The site is served only over HTTPS, loads no third-party scripts, and limits what it can load with a content security policy. Payments happen on Shopify’s secure checkout.</p>"),
+          f"<p>You can ask what information I have about you, ask me to correct it, or ask me to delete it, unless I have to keep it by law. Depending on where you live, for example in California or the EU, you may have further rights, and I’ll honour them. To make a request, {contact}. I’ll reply within 30 days and won’t treat you differently for asking.</p>"
+          "<p>I don’t sell or share personal information as those terms are defined under California law, so there is nothing to opt out of. The site doesn’t track you across other sites, so browser signals such as Do Not Track and Global Privacy Control have nothing to switch off.</p>"),
+         ("security", "Security", f"<p>The site is served only over HTTPS, loads no third-party scripts, and limits what it can load with a content security policy. Payments happen on {PROV}’s secure checkout.</p>"),
+         ("breach", "If something goes wrong", "<p>If a security problem ever affects your information, I’ll tell you without undue delay and as the law requires.</p>"),
          ("children", "Children", "<p>The shop isn’t aimed at children under 13, and I don’t knowingly collect their information.</p>"),
          ("changes", "Changes and contact", f"<p>If this policy changes, the new version will be posted here with a new date. Questions? {contact[0].upper() + contact[1:]}.</p>")])
-    legal_page("terms", "Terms of use &amp; sale",
+    legal_page("terms", "Terms of use & sale",
         "The rules for using this site and buying a print, in plain language.",
-        [("about", "About these terms", f"<p>{who} By using this site or placing an order, you agree to these terms. If you don’t agree, please don’t use the site.</p>"),
+        [("about", "About these terms", f"<p>{who} By using this site or placing an order, you agree to these terms, the <a href=\"privacy.html\">privacy policy</a> and the <a href=\"../shop/info.html\">shipping &amp; returns policy</a>. If you don’t agree, please don’t use the site.</p>"
+          "<p>To place an order you must be at least 18, or have a parent or guardian’s permission.</p>"),
          ("artwork", "Artwork and copyright",
           f"<p>The FAÇADES posters, images, videos and text are © 2026 {AUTHOR}. All rights reserved. Buying a print gives you the print, for personal display. It doesn’t give you the right to copy, resell, or reproduce the design, including on other products or with AI tools.</p>"
-          "<p>The source code is public on GitHub so others can learn from it. That doesn’t grant a licence to reuse the artwork. The fonts and p5.js are used under their own open-source licences, listed in the class project credits.</p>"),
+          "<p>The typefaces, Instrument Serif and Inter, are used under the SIL Open Font License.</p>"),
+         ("depictions", "Places and landmarks",
+          "<p>The prints are original artistic interpretations of public streets and well-known buildings, drawn from general knowledge and not traced from photographs. FAÇADES is not affiliated with, sponsored by or endorsed by any city, government, landmark, building owner or organisation shown or named. Names of places and landmarks are used only to describe what each print depicts.</p>"),
          ("site", "Using the site", "<p>Please don’t try to break, overload, or get unauthorised access to the site or the shop, or use them for anything unlawful.</p>"),
          ("orders", "Orders and prices",
-          "<p>Prices are in US dollars. Shipping and any sales tax are shown at checkout before you pay. Your order is accepted when you get a confirmation email. If a price is listed wrongly or a print can’t be made, I’ll tell you and refund you in full.</p>"),
-         ("payment", "Payment", "<p>Payments are processed by Shopify. I never see or store your full card details.</p>"),
+          "<p>Prices are in US dollars. Shipping and any sales tax are shown at checkout before you pay. Your order is accepted when you get a confirmation email. If a price is listed wrongly or a print can’t be made, I’ll tell you and refund you in full.</p>"
+          "<p>I may limit quantities, and may refuse or cancel an order, with a full refund, if it looks fraudulent, is placed for resale, or breaks these terms.</p>"),
+         ("payment", "Payment", f"<p>Payments are processed by {PROV}. I never see or store your full card details.</p>"
+          f"<p>If something is wrong with an order, please contact me before disputing the charge with your bank. Most problems are fixed with a free replacement or refund, faster than a chargeback. To reach me, {contact}.</p>"),
          ("prints", "The prints", "<p>Each print is made to order on archival matte paper. Screens show colour differently, so small differences between the screen and the print are normal and aren’t a defect.</p>"),
          ("shipping", "Shipping, cancellations and returns",
           '<p>Delivery times are estimates. The cancellation window, how to report a damaged, wrong or lost print, and how refunds work are on the <a href="../shop/info.html">shipping &amp; returns page</a>, which is part of these terms.</p>'),
+         ("warranty", "Disclaimer",
+          "<p>Apart from the promises in these terms and the shipping &amp; returns policy, the site and the prints are provided “as is”, without other warranties, express or implied, to the extent the law allows. Prints are decorative art and aren’t meant for any other use.</p>"),
          ("liability", "Liability",
           "<p>The site and the prints are provided as described, and I do my best to keep everything accurate and working. As far as the law allows, my total liability for any order is limited to the amount you paid for it, and I’m not liable for indirect losses. Nothing in these terms limits rights you have under consumer law that can’t be waived.</p>"),
-         ("law", "Governing law", "<p>These terms are governed by the laws of the State of Georgia, USA, without affecting any mandatory consumer protections where you live.</p>"),
+         ("indemnity", "Misuse",
+          "<p>If you misuse the site or the artwork, for example by copying or reselling the designs, you are responsible for the claims and costs that follow.</p>"),
+         ("events", "Things outside my control",
+          "<p>I’m not responsible for delays or failures caused by events outside my reasonable control, such as carrier delays, severe weather, outages or supplier problems. If one affects your order, I’ll tell you and you can cancel for a full refund.</p>"),
+         ("law", "Governing law and disputes",
+          "<p>These terms are governed by the laws of the State of Georgia, USA. If we disagree about something, please contact me first and we’ll try to sort it out informally within 30 days. If we can’t, either of us may bring the claim in small claims court, or otherwise in the state or federal courts for Athens-Clarke County, Georgia. Claims are brought individually, not as part of a class, to the extent the law allows. None of this affects mandatory consumer protections where you live.</p>"),
+         ("general", "The rest",
+          "<p>If any part of these terms can’t be enforced, the rest still applies. If I don’t enforce a term straight away, I haven’t given it up. These terms, with the policies they link to, are the whole agreement between us about your order.</p>"),
          ("changes", "Changes and contact", f"<p>I may update these terms. The version on this page when you place an order applies to that order. Questions? {contact[0].upper() + contact[1:]}.</p>")])
+    legal_page("accessibility", "Accessibility",
+        "I want everyone to be able to browse and buy from FAÇADES.",
+        [("goal", "The goal", "<p>The site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with a keyboard and screen readers, respects reduced-motion settings, uses real text rather than images of text, and describes every print in its image text.</p>"),
+         ("known", "Known limits", "<p>The posters are visual art, so their full detail can’t be put into words. Each product page lists the print’s city, landmarks and five colours by name. Checkout is run by a third party and follows its own accessibility standards.</p>"),
+         ("help", "Need help?", f"<p>If something doesn’t work for you, or you’d like help placing an order, {contact}. I’ll reply within two business days and can take your order directly.</p>")])
+    legal_page("notice", "Legal notice",
+        "Who runs this shop, how to reach me, and how the artwork is protected.",
+        [("seller", "The seller", f"<p>Stamperia Façades is a print studio run by {AUTHOR}, an individual based in Athens, Georgia, USA. To contact me about an order, a policy or a legal question, {contact}.</p>"),
+         ("copyright", "Copyright", f"<p>All FAÇADES artwork, photographs and text are © 2026 {AUTHOR}. All rights reserved. No part may be copied, reproduced, sold or used to train or prompt AI systems without written permission.</p>"),
+         ("report", "Reporting copies", f"<p>If you see FAÇADES artwork sold or posted without permission, please let me know: {contact}.</p>"),
+         ("affiliation", "No affiliation", "<p>The prints depict real places. FAÇADES is not affiliated with, sponsored by or endorsed by any city, government, landmark, building owner or organisation shown or named.</p>"),
+         ("policies", "Policies", '<p>Read the <a href="terms.html">terms of sale</a>, the <a href="../shop/info.html">shipping &amp; returns policy</a>, the <a href="privacy.html">privacy policy</a>, the <a href="cookies.html">cookie policy</a> and the <a href="accessibility.html">accessibility statement</a>.</p>')])
     legal_page("cookies", "Cookie policy",
         "This site doesn’t use cookies. Here is exactly what it stores in your browser, and why.",
         [("none", "No tracking cookies", "<p>FAÇADES sets no cookies and uses no analytics, advertising or social media trackers. There is nothing to opt out of.</p>"),
@@ -921,8 +929,9 @@ def legal_pages():
           "<tr><td><code>facades-cart-v1</code></td><td>Remembers what’s in your cart</td><td>Until you check out or clear it</td></tr>"
           "<tr><td><code>facades-notice</code></td><td>Remembers that you closed the cookie notice</td><td>Until you clear it</td></tr></tbody></table></div>"
           "<p>Both are strictly necessary for the site to work as you’d expect, so they don’t need consent.</p>"),
-         ("checkout", "At checkout", f"<p>When you check out, you go to Shopify’s secure checkout, which uses its own cookies to process your order and prevent fraud. Those are covered by {shopify_privacy}.</p>"),
-         ("clear", "Clearing it", "<p>You can clear this site’s data at any time in your browser’s settings, usually under privacy or site data. Your cart will be emptied.</p>")])
+         ("checkout", "At checkout", f"<p>When you check out, you go to {PROV}’s secure checkout, which uses its own cookies to process your order and prevent fraud. Those are covered by {shopify_privacy}.</p>"),
+         ("clear", "Clearing it", "<p>You can clear this site’s data at any time in your browser’s settings, usually under privacy or site data. Your cart will be emptied.</p>"),
+         ("changes", "Changes", "<p>If I ever add analytics or anything else that stores data in your browser, this page will be updated first, and anything that isn’t strictly necessary will ask for your consent before it runs.</p>")])
 
 
 def not_found():
@@ -944,9 +953,9 @@ def meta_files():
         "icons": [{"src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
         ensure_ascii=False, indent=2) + "\n")
-    pages = (["", "sketch/", "shop/", "shop/info.html"] + [f"shop/{p['city']}.html" for p in PRINTS] + ["shop/set.html"]
-             + ["argd4190/", "argd4190/process/", "argd4190/presentation/",
-                "legal/privacy.html", "legal/terms.html", "legal/cookies.html"])
+    pages = (["", "shop/", "shop/info.html"] + [f"shop/{p['city']}.html" for p in PRINTS] + ["shop/set.html"]
+             + [
+                "legal/privacy.html", "legal/terms.html", "legal/cookies.html", "legal/accessibility.html", "legal/notice.html"])
     urls = "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in pages)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
@@ -963,6 +972,7 @@ if __name__ == "__main__":
     for i, p in enumerate(PRINTS):
         product(p, i)
     bundle_page()
+    thanks_page()
     shop_info()
     legal_pages()
     not_found()

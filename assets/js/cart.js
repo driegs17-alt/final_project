@@ -104,7 +104,7 @@
     var q = e.target.closest("[data-qty]");
     if (q) {
       var l = lines[+q.dataset.i]; if (!l) return;
-      l.qty = Math.max(0, Math.min(20, l.qty + (+q.dataset.qty)));
+      l.qty = Math.max(0, Math.min(10, l.qty + (+q.dataset.qty)));
       if (l.qty === 0) lines.splice(+q.dataset.i, 1);
       save(lines); render(); return;
     }
@@ -117,20 +117,35 @@
 
   // ---- add to cart (product pages) --------------------------------------
   // <form data-add-to-cart> with radio inputs carrying data-* for each variant.
+  function addFrom(form, openDrawer) {
+    var input = form.querySelector("input[name=variant]:checked") || form.querySelector("input[name=variant]");
+    if (!input) return;
+    var d = input.dataset, qtyEl = form.querySelector("input[name=qty]");
+    var n = Math.min(Math.max(parseInt(qtyEl && qtyEl.value, 10) || 1, 1), 10);
+    var existing = lines.filter(function (l) { return l.key === d.key; })[0];
+    if (existing) existing.qty = Math.min(10, existing.qty + n);
+    else lines.push({ key: d.key, stripeLink: d.stripeLink || "", shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: n });
+    lines = clean(lines); save(lines); render();
+    var msg = form.querySelector("[data-added]");
+    if (msg) msg.textContent = n + (n === 1 ? " print" : " prints") + " added to your cart.";
+    if (openDrawer) open();
+  }
   document.querySelectorAll("form[data-add-to-cart]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    form.addEventListener("submit", function (e) { e.preventDefault(); addFrom(form, true); });
+    var qtyEl = form.querySelector("input[name=qty]");
+    form.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        qtyEl.value = Math.min(10, Math.max(1, (parseInt(qtyEl.value, 10) || 1) + (+b.dataset.step)));
+      });
+    });
+    var now = form.querySelector("[data-buy-now]");
+    if (now) now.addEventListener("click", function () {
+      // Buy now: just this item, straight to checkout.
       var input = form.querySelector("input[name=variant]:checked") || form.querySelector("input[name=variant]");
-      if (!input) return;
-      var d = input.dataset;
-      var id = d.key;
-      var existing = lines.filter(function (l) { return l.key === id; })[0];
-      if (existing) existing.qty = Math.min(20, existing.qty + 1);
-      else lines.push({ key: id, stripeLink: d.stripeLink || "", shopifyId: d.shopifyId || "", title: d.title, variant: d.variant, price: +d.price, image: d.image, url: d.url, qty: 1 });
-      save(lines); render();
-      var msg = form.querySelector("[data-added]");
-      if (msg) msg.textContent = "Added to your cart.";
-      open();
+      lines = lines.filter(function (l) { return l.key === input.dataset.key; });
+      if (lines[0]) lines[0].qty = 0;
+      lines = lines.filter(function (l) { return l.qty > 0; });
+      addFrom(form, true); checkout();
     });
   });
 
@@ -198,7 +213,7 @@
   checkoutBtn.addEventListener("click", checkout);
 
   // Coming back from Shopify's thank-you page: ?order=complete empties the cart.
-  if (/[?&]order=complete\b/.test(location.search)) { lines = []; save(lines); }
+  if (/[?&]order=complete\b/.test(location.search) || document.body.hasAttribute("data-order-complete")) { lines = []; save(lines); }
 
   window.addEventListener("storage", function (e) { if (e.key === KEY) { lines = load(); render(); } });
   render();

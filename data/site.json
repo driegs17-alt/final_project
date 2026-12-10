@@ -55,7 +55,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "St. Michael’s steeple and the Ravenel Bridge"
     },
     {
       "city": "amsterdam",
@@ -96,7 +97,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "The Westerkerk tower and De Gooyer windmill"
     },
     {
       "city": "lisbon",
@@ -137,7 +139,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "São Jorge Castle and the Elevador de Santa Justa"
     },
     {
       "city": "paris",
@@ -178,7 +181,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "The Eiffel Tower and Sacré-Cœur"
     },
     {
       "city": "havana",
@@ -219,7 +223,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "El Capitolio and El Morro lighthouse"
     },
     {
       "city": "jaipur",
@@ -260,7 +265,8 @@
           "shopify_variant_id": "",
           "stripe_link": ""
         }
-      ]
+      ],
+      "landmarks": "Nahargarh Fort and the Samrat Yantra at Jantar Mantar"
     }
   ],
   "bundle": {

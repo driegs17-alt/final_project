@@ -15,9 +15,9 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
 
 :root {
-    --paper: #f4f0e5;          /* the posters' paper */
-    --paper-2: #ebe5d6;
-    --card: #fbf9f3;
+    --paper: #f1e8d3;          /* the posters' paper */
+    --paper-2: #e6dbc1;
+    --card: #f8f1e0;
     --ink: #1b1a15;            /* the posters' ink */
     --muted: #67635a;
     --line: rgba(27, 26, 21, 0.14);
@@ -536,7 +536,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .bundle-price { margin: 18px 0 14px; display: flex; gap: 12px; align-items: baseline; font-variant-numeric: tabular-nums; }
 .bundle-price strong { font-size: 1.6rem; }
 .bundle-price s { color: var(--muted); }
-.bundle-price span { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--ink); color: var(--paper); }
+.bundle-price span { font-size: .8rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--vino); color: var(--paper); }
 .set-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
 .set-grid a { display: grid; place-items: center; padding: 12% 10%; border-radius: 4px; background: var(--sky); }
 .set-grid img { box-shadow: var(--shadow-print); }
@@ -550,3 +550,24 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
   .set-grid { grid-template-columns: repeat(3, 1fr); }
 }
 .button--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+
+/* ---- Stamperia: vintage Italian print shop + vineyard ---- */
+:root { --vino: #7a2631; --olive: #5f6136; --accent: var(--vino); }
+body { background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.35), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(120,90,40,.10), transparent 60%); background-attachment: fixed; }
+.eyebrow { color: var(--vino); }
+.button { background: var(--vino); border-color: var(--vino); }
+.button:hover { background: var(--ink); border-color: var(--ink); }
+.button--ghost { background: transparent; color: var(--vino); border-color: var(--vino); }
+.notice { background: transparent; border: 1px solid var(--olive); color: var(--olive); }
+.notice::before { content: "❦"; font-family: var(--serif); }
+.perks { border-color: var(--line-strong); }
+.print-card-media::after { inset: 10px; border: 1px solid rgba(27,26,21,.32); box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), inset 0 0 0 4px rgba(27,26,21,.18); }
+.print-no { font-family: var(--serif); font-style: italic; letter-spacing: .02em; }
+.print-card-text .annata { grid-column: 1 / -1; font: italic 400 .95rem/1 var(--serif); color: var(--vino); }
+.seed-note { border: 1px solid var(--vino); outline: 1px solid var(--vino); outline-offset: -5px; text-align: center; padding: 22px; }
+.seed-note strong { color: var(--vino); }
+.shop-hero .display::after { content: "Stamperia · Annate 1275–1853"; display: block; margin-top: 34px; font: 600 .72rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--olive); }
+.signature { display: flex; align-items: center; gap: 14px; margin-top: clamp(48px, 6vw, 80px); color: var(--muted); font-size: .85rem; }
+.signature::before, .signature::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.signature strong { font: italic 400 1.5rem/1 var(--serif); color: var(--ink); }
+.bundle-banner { border: 1px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -8px; }

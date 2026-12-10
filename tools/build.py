@@ -122,7 +122,7 @@ def page(r, *, title, body, nav="", desc=SITE_DESC, image="assets/img/posters/ch
 <a class="skip-link" href="#main">Skip to content</a>
 {strip}<header class="site-header" data-header>
   <div class="site-nav">
-    <a class="wordmark" href="{r}index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Six cities, one system</span></a>
+    <a class="wordmark" href="{r}index.html" aria-label="FAÇADES, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="7" height="15" fill="#E9AFA3"/><rect x="12.5" y="8" width="7" height="19" fill="#A9C7D8"/><rect x="20" y="13" width="7" height="14" fill="#F2D58E"/><circle cx="24" cy="7" r="3" fill="#E8A48F"/><rect x="4" y="27" width="24" height="1.6" fill="currentColor"/></svg><strong>FAÇADES</strong><span>Stamperia · Dylan Riegert</span></a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main"><ul class="nav-links">{links}{cart_btn}</ul></nav>
   </div>
@@ -143,7 +143,7 @@ def footer(r):
     contact = (f'<li><a href="mailto:{E(SHOP["contact_email"])}">Email</a></li>' if SHOP["contact_email"] else "")
     return f"""<footer class="site-footer">
   <div class="footer-grid">
-    <div><h2>Six cities and the colours they are built from.</h2></div>
+    <div><h2>Six cities and the colours they are built from.</h2><p style="margin-top:14px;font:italic 400 1.2rem/1.2 var(--serif)">Stamperia Façades — a print studio by Dylan Riegert</p></div>
     <div><h3>Shop</h3><ul style="list-style:none;padding:0">
       <li><a href="{r}shop/index.html">All six prints</a></li>
       <li><a href="{r}shop/info.html">Shipping &amp; returns</a></li>
@@ -188,7 +188,7 @@ def print_card(p, r):
   <div class="print-card-media"><span class="print-no">No. {p['number']}</span>
     <img src="{r}assets/img/posters/{p['city']}-thumb.jpg" width="550" height="850" loading="lazy" alt="FAÇADES No. {p['number']}, {p['name']} poster"></div>
   <div class="print-card-text"><h3>{p['name']}</h3><span class="price">{price_txt}</span>
-    <p>No. {p['number']} · {p['coords']}</p><span class="dots" aria-hidden="true">{dots(p)}</span></div>
+    <p>No. {p['number']} · {p['coords']}</p><span class="annata">Annata {p['seed']}</span><span class="dots" aria-hidden="true">{dots(p)}</span></div>
 </a>"""
 
 
@@ -632,7 +632,7 @@ def shop_index():
     body = f"""
 <div class="wrap">
   <header class="shop-hero">
-    <div><p class="eyebrow">The shop · Series 01</p><h1 class="display">Façades</h1></div>
+    <div><p class="eyebrow">Stamperia Façades · Series 01 · by Dylan Riegert</p><h1 class="display">Façades</h1></div>
     <div style="display:grid;gap:20px;justify-items:start">
       <p class="lede" style="color:var(--ink)">Six cities and the colours they are built from. Each street is drawn by code from its city’s own rules, then printed to order on archival matte paper.</p>
       <p><a class="text-link" href="../index.html#about">About the series →</a></p>
@@ -657,6 +657,7 @@ def shop_index():
       {faq()}
     </div>
   </section>
+  <p class="signature"><span>Designed, drawn and printed by</span> <strong>Dylan Riegert</strong></p>
 </div>
 """
     write("shop/index.html", page(r, title="Shop", body=body, nav="shop", image="assets/img/in-use/mockup-wall.jpg", path="shop/",
@@ -784,7 +785,7 @@ def product(p, i):
         <div><dt>Shipping</dt><dd>Rolled in a tube. <a href="info.html">Shipping &amp; returns</a></dd></div>
       </dl>
       <ul class="chips" aria-label="Palette">{chips}</ul>
-      <div class="seed-note"><strong>Seed {p['seed']}</strong><p>The street is drawn by code. Its seed is {p['seed']}, {E(p['seed_note'])}, so this exact street only exists here. <a href="../sketch/index.html?city={p['city']}">Open it in the sketch →</a></p></div>
+      <div class="seed-note"><strong>Annata {p['seed']}</strong><p>Like a wine’s vintage year, every street has one. Its seed is {p['seed']}, {E(p['seed_note'])}, so this exact street only exists here. Each print carries the year on its seal and the DR chop mark of Dylan Riegert. <a href="../sketch/index.html?city={p['city']}">Open it in the sketch →</a></p></div>
       <p class="muted" style="font-size:.86rem"><a href="{prev_p['city']}.html">← {prev_p['name']}</a> &nbsp;·&nbsp; <a href="{next_p['city']}.html">{next_p['name']} →</a></p>
     </div>
   </div>

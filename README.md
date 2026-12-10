@@ -60,3 +60,9 @@ Change `data/site.json` or the templates in `tools/build.py`, then run `python3 
 - Architectural references: Rainbow Row, the Herengracht, Alfama, the Haussmann boulevards, Habana Vieja and Hawa Mahal. The styles were drawn from general knowledge, not traced from photos.
 
 The sketch code, city grammars, palettes and mockup scenes were written for this project with help from an AI coding assistant (Claude), directed and edited by me. No stock photos or mockup templates were used.
+
+## Stamperia finish (Dec 2026)
+
+- Each poster now carries a second, local landmark: Ravenel Bridge (Charleston), De Gooyer windmill (Amsterdam), Elevador de Santa Justa (Lisbon), Sacré-Cœur (Paris), El Morro lighthouse (Havana), the Samrat Yantra at Jantar Mantar (Jaipur).
+- Vintage Italian print-shop finish: aged paper, etching-style plate mark, a wine-label "Annata" seal with the seed year, and a blind-embossed DR chop mark with "Designed & printed by Dylan Riegert".
+- Shop: Stripe Payment Links checkout (no monthly fee), *The complete series* bundle ($190), launch steps in `shop/SETUP.md`.
